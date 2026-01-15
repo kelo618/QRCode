@@ -1,0 +1,55 @@
+﻿//输入数据（string / bytes）
+//↓
+// 1 数据分析（选择编码模式）
+//↓
+// 2 数据编码（BitStream）
+//↓
+// 3 纠错编码（Reed - Solomon）
+//↓
+// 4 结构化（Codewords + Block Interleave）
+//↓
+// 5 模块矩阵构建（Function Patterns）
+//↓
+// 6 数据填充（Z字形写入）
+//↓
+// 7 掩膜（Mask） & 惩罚评分
+//↓
+// 8 写入格式 / 版本信息
+//↓
+// 9 输出矩阵 → OpenCV / Qt 显示
+
+
+
+/*
+* 模块											作用
+Position Detection Pattern						三个大方块（定位）
+Separator										定位符外白边
+Timing Pattern									横竖黑白交替
+Dark Module										固定的一个黑点
+Format Information								纠错等级 + Mask
+Version Information								v7 以上才有
+*/
+
+
+/*
+qr_code/
+│
+├─ core/
+│  ├─ domain/
+│  │  ├─ QrTypes.h
+│  │  └─ QrMatrix.h
+│  │
+│  ├─ matrix/
+│  │  ├─ FunctionPatternDrawer.h
+│  │  └─ FunctionPatternDrawer.cpp
+│  │
+│  └─ generator/
+│     ├─ QrGenerator.h
+│     └─ QrGenerator.cpp
+│
+├─ app/
+│  └─ main.cpp
+│
+└─ CMakeLists.txt   （或 VS 工程，二选一）
+
+*/

@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="源文件">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="头文件">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="资源文件">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="头文件\core">
+      <UniqueIdentifier>{9f880ac5-18d7-45ec-98c9-164d45aed262}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\ec">
+      <UniqueIdentifier>{5702e28f-49cb-475e-9578-3b3bef81f581}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\example">
+      <UniqueIdentifier>{eeccc124-8aa6-44a3-bade-b78ed454a37b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\mask">
+      <UniqueIdentifier>{2f32f087-8bb0-4afb-909d-40792328fc6c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\render">
+      <UniqueIdentifier>{3b8358e4-adb8-492d-8541-23c580c125eb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\util">
+      <UniqueIdentifier>{59ce7ea9-3f38-4d4a-a527-8eb064d062c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\core">
+      <UniqueIdentifier>{3b32eb12-b339-4d7b-a8c1-dc52c25a5adc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\ec">
+      <UniqueIdentifier>{5ca7d881-2474-4f61-a1b7-9ee0a709f3d6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\render">
+      <UniqueIdentifier>{8ab13c2a-545e-4738-ae04-855d2fcc206e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\tests">
+      <UniqueIdentifier>{2ffbbedb-f1ed-4532-80d0-c74e34df9a12}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="备忘录.txt">
+      <Filter>资源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="examples\main.cpp">
+      <Filter>源文件\example</Filter>
+    </ClCompile>
+    <ClCompile Include="core\QRVersion.cpp">
+      <Filter>源文件\core</Filter>
+    </ClCompile>
+    <ClCompile Include="core\QRBitBuffer.cpp">
+      <Filter>源文件\core</Filter>
+    </ClCompile>
+    <ClCompile Include="core\QRDataPath.cpp">
+      <Filter>源文件\core</Filter>
+    </ClCompile>
+    <ClCompile Include="core\QRMatrix.cpp">
+      <Filter>源文件\core</Filter>
+    </ClCompile>
+    <ClCompile Include="ec\ReedSolomon.cpp">
+      <Filter>源文件\ec</Filter>
+    </ClCompile>
+    <ClCompile Include="render\OpenCVRenderer.cpp">
+      <Filter>源文件\render</Filter>
+    </ClCompile>
+    <ClCompile Include="tests\test_bitbuffer.cpp">
+      <Filter>源文件\tests</Filter>
+    </ClCompile>
+    <ClCompile Include="tests\test_format_info.cpp">
+      <Filter>源文件\tests</Filter>
+    </ClCompile>
+    <ClCompile Include="tests\test_rs.cpp">
+      <Filter>源文件\tests</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="core\QRVersion.h">
+      <Filter>头文件\core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\QRMatrix.h">
+      <Filter>头文件\core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\QREncoder.h">
+      <Filter>头文件\core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\QRDataPath.h">
+      <Filter>头文件\core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\QRBitBuffer.h">
+      <Filter>头文件\core</Filter>
+    </ClInclude>
+    <ClInclude Include="ec\IErrorCorrection.h">
+      <Filter>头文件\ec</Filter>
+    </ClInclude>
+    <ClInclude Include="ec\ReedSolomon.h">
+      <Filter>头文件\ec</Filter>
+    </ClInclude>
+    <ClInclude Include="mask\IMask.h">
+      <Filter>头文件\mask</Filter>
+    </ClInclude>
+    <ClInclude Include="mask\MaskSet.h">
+      <Filter>头文件\mask</Filter>
+    </ClInclude>
+    <ClInclude Include="mask\Penalty.h">
+      <Filter>头文件\mask</Filter>
+    </ClInclude>
+    <ClInclude Include="render\IRenderer.h">
+      <Filter>头文件\render</Filter>
+    </ClInclude>
+    <ClInclude Include="render\OpenCVRenderer.h">
+      <Filter>头文件\render</Filter>
+    </ClInclude>
+    <ClInclude Include="util\DebugDump.h">
+      <Filter>头文件\util</Filter>
+    </ClInclude>
+    <ClInclude Include="util\BitUtils.h">
+      <Filter>头文件\util</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>
