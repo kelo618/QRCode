@@ -7,28 +7,42 @@ namespace qr {
 	{
 		const int n = m.size();
 		std::vector<std::pair<int, int>> path;
+		path.reserve(n * n); // ??????? realloc
 
-		int x = n - 1;
-		int y = n - 1;
-		int dir = -1; // -1 = up, +1 = down
+		bool upward = true;  // ??????
 
-		while (x > 0) {
-			if (x == 6) x--; // skip vertical timing
+		// ?????????????
+		for (int x = n - 1; x > 0; x -= 2) {
 
-			int yy = y;
-			while (yy >= 0 && yy < n) {
-				for (int dx = 0; dx < 2; ++dx) {
-					int xx = x - dx;
-					if (xx < 0) continue;
-					if (m.isData(xx, yy)) {
-						path.emplace_back(xx, yy);
+			// ???????????x == 6?
+			if (x == 6) {
+				x--;
+			}
+
+			if (upward) {
+				// ????
+				for (int y = n - 1; y >= 0; --y) {
+					for (int dx = 0; dx < 2; ++dx) {
+						int xx = x - dx;
+						if (!m.isFunction(xx, y)) {
+							path.emplace_back(xx, y);
+						}
 					}
 				}
-				yy += dir;
 			}
-			dir = -dir;       // 翻转方向
-			y = (dir == 1) ? 0 : n - 1; // 下一列开始点
-			x -= 2;           // 左移两列
+			else {
+				// ????
+				for (int y = 0; y < n; ++y) {
+					for (int dx = 0; dx < 2; ++dx) {
+						int xx = x - dx;
+						if (!m.isFunction(xx, y)) {
+							path.emplace_back(xx, y);
+						}
+					}
+				}
+			}
+
+			upward = !upward; // ??????????
 		}
 
 		return path;
@@ -38,13 +52,22 @@ namespace qr {
 		const std::vector<std::pair<int, int>>& path,
 		const std::vector<uint8_t>& bits)
 	{
-		size_t n = std::min(path.size(), bits.size());
+		const size_t n = std::min(path.size(), bits.size());
+
 		for (size_t i = 0; i < n; ++i) {
-			auto [x, y] = path[i];
+			const auto& [x, y] = path[i];
 			matrix.set(x, y, bits[i] ? 1 : 0);
-			matrix.setRole(x, y, ModuleRole::Data);
+			// role 在 function 绘制阶段已经标注，
+			// data 不需要再 setRole
 		}
 	}
+
+
+	// 生成 dataPath 并用 bit 流填充矩阵
+	//void fillMatrixWithBits(QRMatrix& matrix, const std::vector<uint8_t>& bits) {
+	//	auto path = generateDataPath(matrix);
+	//	fillDataBits(matrix, path, bits);
+	//}
 
 	// 调试输出路径
 	void debugPrintPath(const std::vector<std::pair<int, int>>& path) {
@@ -55,4 +78,5 @@ namespace qr {
 		}
 		std::cout << "\n";
 	}
+
 }

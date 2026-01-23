@@ -133,22 +133,28 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="core\FormatInfo.cpp" />
     <ClCompile Include="core\QRBitBuffer.cpp" />
     <ClCompile Include="core\QRDataPath.cpp" />
+    <ClCompile Include="core\QREncoder.cpp" />
+    <ClCompile Include="core\QRFunctionPatterns.cpp" />
     <ClCompile Include="core\QRMatrix.cpp" />
     <ClCompile Include="core\QRVersion.cpp" />
     <ClCompile Include="ec\ReedSolomon.cpp" />
     <ClCompile Include="examples\main.cpp" />
+    <ClCompile Include="mask\MaskSet.cpp" />
+    <ClCompile Include="mask\Penalty.cpp" />
     <ClCompile Include="render\OpenCVRenderer.cpp" />
     <ClCompile Include="tests\test_bitbuffer.cpp" />
     <ClCompile Include="tests\test_format_info.cpp" />
     <ClCompile Include="tests\test_rs.cpp" />
-    <ClCompile Include="备忘录.txt" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="core\FormatInfo.h" />
     <ClInclude Include="core\QRBitBuffer.h" />
     <ClInclude Include="core\QRDataPath.h" />
     <ClInclude Include="core\QREncoder.h" />
+    <ClInclude Include="core\QRFunctionPatterns.h" />
     <ClInclude Include="core\QRMatrix.h" />
     <ClInclude Include="core\QRVersion.h" />
     <ClInclude Include="ec\IErrorCorrection.h" />

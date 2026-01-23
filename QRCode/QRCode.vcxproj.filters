@@ -9,10 +9,6 @@
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
     </Filter>
-    <Filter Include="资源文件">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
-    </Filter>
     <Filter Include="头文件\core">
       <UniqueIdentifier>{9f880ac5-18d7-45ec-98c9-164d45aed262}</UniqueIdentifier>
     </Filter>
@@ -43,11 +39,11 @@
     <Filter Include="源文件\tests">
       <UniqueIdentifier>{2ffbbedb-f1ed-4532-80d0-c74e34df9a12}</UniqueIdentifier>
     </Filter>
+    <Filter Include="源文件\mask">
+      <UniqueIdentifier>{1dc3ef36-7d26-4930-87cb-8cc1ac79df93}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="备忘录.txt">
-      <Filter>资源文件</Filter>
-    </ClCompile>
     <ClCompile Include="examples\main.cpp">
       <Filter>源文件\example</Filter>
     </ClCompile>
@@ -77,6 +73,21 @@
     </ClCompile>
     <ClCompile Include="tests\test_rs.cpp">
       <Filter>源文件\tests</Filter>
+    </ClCompile>
+    <ClCompile Include="mask\Penalty.cpp">
+      <Filter>源文件\mask</Filter>
+    </ClCompile>
+    <ClCompile Include="mask\MaskSet.cpp">
+      <Filter>源文件\mask</Filter>
+    </ClCompile>
+    <ClCompile Include="core\FormatInfo.cpp">
+      <Filter>源文件\core</Filter>
+    </ClCompile>
+    <ClCompile Include="core\QRFunctionPatterns.cpp">
+      <Filter>源文件\core</Filter>
+    </ClCompile>
+    <ClCompile Include="core\QREncoder.cpp">
+      <Filter>源文件\core</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -121,6 +132,12 @@
     </ClInclude>
     <ClInclude Include="util\BitUtils.h">
       <Filter>头文件\util</Filter>
+    </ClInclude>
+    <ClInclude Include="core\FormatInfo.h">
+      <Filter>头文件\core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\QRFunctionPatterns.h">
+      <Filter>头文件\core</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

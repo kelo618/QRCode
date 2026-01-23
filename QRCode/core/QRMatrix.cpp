@@ -28,14 +28,17 @@ namespace qr {
 	{
 		m_roles[index(x, y)] = (uint8_t)role;
 	}
+
 	bool QRMatrix::isData(int x, int y) const noexcept
 	{
 		return role(x, y) == ModuleRole::Data;
 	}
+
 	bool QRMatrix::isFunction(int x, int y) const noexcept
 	{
-		return role(x, y) == ModuleRole::Function;
+		return role(x, y) != ModuleRole::Data;
 	}
+
 	void QRMatrix::clear(uint8_t value) noexcept
 	{
 		std::fill(m_values.begin(), m_values.end(), value);
@@ -45,6 +48,7 @@ namespace qr {
 			static_cast<uint8_t>(ModuleRole::Data)
 		);
 	}
+
 	void QRMatrix::drawFinder(int ox, int oy)
 	{
 		for (int y = 0; y < 7; ++y) {
@@ -117,6 +121,8 @@ namespace qr {
 				const int x = cx + dx;
 				const int y = cy + dy;
 
+				if (x < 0 || y < 0 || x >= size() || y >= size())
+					continue;
 				if (isFunction(x, y))
 					continue; // ±‹»√ Finder / Timing
 
