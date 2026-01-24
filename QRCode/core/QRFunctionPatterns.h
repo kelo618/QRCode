@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "../core/QRMatrix.h"
 #include "../core/QRVersion.h"
 

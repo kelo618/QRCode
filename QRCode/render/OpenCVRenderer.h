@@ -1,55 +1,52 @@
-#pragma once
+ï»¿#pragma once
 
-#include <string>
-#include "../core/QRMatrix.h"
 #include "IRenderer.h"
-
-// OpenCV headers
-#include <opencv2/core.hpp>
-#include <opencv2/imgproc.hpp>
-#include <opencv2/imgcodecs.hpp>
+#include "../core/QRMatrix.h"
+#include <string>
 
 namespace qr {
 
 	/**
-	 * @brief »ùÓÚ OpenCV µÄ QRMatrix äÖÈ¾Æ÷
+	 * @brief åŸºäº OpenCV çš„ QRMatrix æ¸²æŸ“å™¨
 	 *
-	 * ÊµÏÖ IRenderer ½Ó¿Ú£¬½« QRMatrix äÖÈ¾ÎªÎ»Í¼Í¼Ïñ¡£
-	 * Ê¹ÓÃ OpenCV Éú³É»Ò¶È»ò²ÊÉ«Í¼Ïñ£¬²¢±£´æÎªÎÄ¼ş£¨PNG/BMP/JPG µÈ£©¡£
+	 * å®ç° IRenderer æ¥å£ï¼Œå°† QRMatrix æ¸²æŸ“ä¸ºä½å›¾å›¾åƒã€‚
+	 * ä½¿ç”¨ OpenCV ç”Ÿæˆç°åº¦æˆ–å½©è‰²å›¾åƒï¼Œå¹¶ä¿å­˜ä¸ºæ–‡ä»¶ï¼ˆPNG/BMP/JPG ç­‰ï¼‰ã€‚
 	 *
-	 * ÌØµã£º
-	 *  - Ö§³Ö×Ô¶¨ÒåÃ¿¸öÄ£¿éµÄÏñËØ´óĞ¡
-	 *  - Ö§³Ö×Ô¶¨Òå quiet zone£¨°×±ß£©¿í¶È
-	 *  - Ö»äÖÈ¾¾ØÕóÖĞ Data/Function Ä£¿éµÄºÚ°×ÑÕÉ«
+	 * ç‰¹ç‚¹ï¼š
+	 *  - æ”¯æŒè‡ªå®šä¹‰æ¯ä¸ªæ¨¡å—çš„åƒç´ å¤§å°
+	 *  - æ”¯æŒè‡ªå®šä¹‰ quiet zoneï¼ˆç™½è¾¹ï¼‰å®½åº¦
+	 *  - åªæ¸²æŸ“çŸ©é˜µä¸­ Data/Function æ¨¡å—çš„é»‘ç™½é¢œè‰²
 	 */
+
 	class OpenCVRenderer : public IRenderer {
 	public:
 		OpenCVRenderer() = default;
 		~OpenCVRenderer() override = default;
 
 		/**
-		 * @brief äÖÈ¾ QRMatrix µ½Í¼ÏñÎÄ¼ş
+		 * @brief æ¸²æŸ“ QRMatrix åˆ°å›¾åƒæ–‡ä»¶
 		 *
-		 * ½« QRMatrix ×ª»»Îª OpenCV Í¼Ïñ²¢Ğ´ÈëÎÄ¼ş¡£
+		 * å°† QRMatrix è½¬æ¢ä¸º OpenCV å›¾åƒå¹¶å†™å…¥æ–‡ä»¶ã€‚
 		 *
-		 * @param matrix ´ıäÖÈ¾µÄ QRMatrix
-		 * @param filename Êä³öÍ¼ÏñÎÄ¼şÂ·¾¶£¬ÀıÈç "qrcode.png"
-		 * @param moduleSize Ã¿¸öÄ£¿é£¨ºÚ/°×·½¿é£©µÄÏñËØ³ß´ç£¬Ä¬ÈÏ 10
-		 * @param quietZoneModules ¶şÎ¬ÂëÖÜÎ§µÄ¿Õ°×±ß¾à£¨ÒÔÄ£¿é¼Æ£©£¬Ä¬ÈÏ 4
-		 * @return true äÖÈ¾³É¹¦
-		 * @return false äÖÈ¾Ê§°Ü
+		 * @param matrix å¾…æ¸²æŸ“çš„ QRMatrix
+		 * @param filename è¾“å‡ºå›¾åƒæ–‡ä»¶è·¯å¾„ï¼Œä¾‹å¦‚ "qrcode.png" è‹¥ä¸ä¸ºç©ºåˆ™ä¿å­˜åˆ°æ–‡ä»¶
+		 * @param moduleSize æ¯ä¸ªæ¨¡å—ï¼ˆé»‘/ç™½æ–¹å—ï¼‰çš„åƒç´ å°ºå¯¸ï¼Œé»˜è®¤ 10
+		 * @param quietZoneModules äºŒç»´ç å‘¨å›´çš„ç©ºç™½è¾¹è·ï¼ˆä»¥æ¨¡å—è®¡ï¼‰ï¼Œé»˜è®¤ 4
+		 * @return true æ¸²æŸ“æˆåŠŸ
+		 * @return false æ¸²æŸ“å¤±è´¥
 		 *
-		 * ×¢Òâ£º
-		 *  - Éú³ÉµÄÍ¼Ïñ³ß´ç = (matrix.size() + 2 * quietZoneModules) * moduleSize
-		 *  - äÖÈ¾¹ı³ÌÖĞ»á½« 0 = °×É«, 1 = ºÚÉ«
-		 *  - ¹¦ÄÜÄ£¿éºÍÊı¾İÄ£¿éÍ¬ÑùÒÔºÚ°×ÏÔÊ¾
+		 * æ³¨æ„ï¼š
+		 *  - ç”Ÿæˆçš„å›¾åƒå°ºå¯¸ = (matrix.size() + 2 * quietZoneModules) * moduleSize
+		 *  - æ¸²æŸ“è¿‡ç¨‹ä¸­ä¼šå°† 0 = ç™½è‰², 1 = é»‘è‰²
+		 *  - åŠŸèƒ½æ¨¡å—å’Œæ•°æ®æ¨¡å—åŒæ ·ä»¥é»‘ç™½æ˜¾ç¤º
 		 */
-		bool render(
+		cv::Mat render(
 			const QRMatrix& matrix,
-			const std::string& filename,
+			const std::string& filename = "",
 			int moduleSize = 10,
 			int quietZoneModules = 4
 		) override;
+
 	};
 
 } // namespace qr

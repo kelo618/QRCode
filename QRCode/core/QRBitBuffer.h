@@ -1,123 +1,123 @@
-#pragma once
+ï»¿#pragma once
 #include <vector>
 #include <cstdint>
 
 namespace qr {
 
 	/**
-	 * @brief Î»¼¶»º³åÇø£¨Bit Buffer£©
+	 * @brief ä½çº§ç¼“å†²åŒºï¼ˆBit Bufferï¼‰
 	 *
-	 * QR Code ±àÂëµÄºËĞÄÖĞ¼ä½á¹¹£¬ÓÃÓÚ°´¡¸bit¡¹Á£¶ÈË³Ğò´æ´¢Êı¾İ¡£
+	 * QR Code ç¼–ç çš„æ ¸å¿ƒä¸­é—´ç»“æ„ï¼Œç”¨äºæŒ‰ã€Œbitã€ç²’åº¦é¡ºåºå­˜å‚¨æ•°æ®ã€‚
 	 *
-	 * Éè¼ÆÔ­Ôò£º
-	 *   - Ã¿¸öÔªËØ±íÊ¾ 1 ¸ö bit£¨0 »ò 1£©
-	 *   - Ğ´ÈëË³Ğò¼´±àÂëË³Ğò£¨MSB ¡ú LSB ÓÉµ÷ÓÃ·½±£Ö¤£©
-	 *   - ²»¹ØĞÄ QR °æ±¾ / ÈİÁ¿ / ¾À´í£¬½ö×ö´¿ bit ¹ÜÀí
+	 * è®¾è®¡åŸåˆ™ï¼š
+	 *   - æ¯ä¸ªå…ƒç´ è¡¨ç¤º 1 ä¸ª bitï¼ˆ0 æˆ– 1ï¼‰
+	 *   - å†™å…¥é¡ºåºå³ç¼–ç é¡ºåºï¼ˆMSB â†’ LSB ç”±è°ƒç”¨æ–¹ä¿è¯ï¼‰
+	 *   - ä¸å…³å¿ƒ QR ç‰ˆæœ¬ / å®¹é‡ / çº é”™ï¼Œä»…åšçº¯ bit ç®¡ç†
 	 *
-	 * µäĞÍÊ¹ÓÃ³¡¾°£º
-	 *   - Ä£Ê½Ö¸Ê¾·û£¨Mode Indicator£©
-	 *   - ×Ö·ûÊıÖ¸Ê¾·û£¨Character Count Indicator£©
-	 *   - Êı¾İ±àÂë£¨Byte / Numeric / Alphanumeric£©
+	 * å…¸å‹ä½¿ç”¨åœºæ™¯ï¼š
+	 *   - æ¨¡å¼æŒ‡ç¤ºç¬¦ï¼ˆMode Indicatorï¼‰
+	 *   - å­—ç¬¦æ•°æŒ‡ç¤ºç¬¦ï¼ˆCharacter Count Indicatorï¼‰
+	 *   - æ•°æ®ç¼–ç ï¼ˆByte / Numeric / Alphanumericï¼‰
 	 *   - Terminator / Padding
-	 *   - ×îÖÕ bit stream ½»¸ø Reed-Solomon ·Ö¿é
+	 *   - æœ€ç»ˆ bit stream äº¤ç»™ Reed-Solomon åˆ†å—
 	 */
 	class QRBitBuffer {
 	public:
 		/**
-		 * @brief Ïò»º³åÇø×·¼Ó 1 ¸ö bit
+		 * @brief å‘ç¼“å†²åŒºè¿½åŠ  1 ä¸ª bit
 		 *
-		 * @param bit È¡ÖµÓ¦Îª 0 »ò 1£¨·Ç 0 ½«±»ÊÓÎª 1£©
+		 * @param bit å–å€¼åº”ä¸º 0 æˆ– 1ï¼ˆé 0 å°†è¢«è§†ä¸º 1ï¼‰
 		 */
 		void pushBit(uint8_t bit);
 
 		/**
-		 * @brief Ïò»º³åÇø×·¼Ó¶à¸ö bit£¨¸ßÎ»ÔÚÇ°£©
+		 * @brief å‘ç¼“å†²åŒºè¿½åŠ å¤šä¸ª bitï¼ˆé«˜ä½åœ¨å‰ï¼‰
 		 *
-		 * Ê¾Àı£º
-		 *   pushBits(0b101, 3) ¡ú 1,0,1
+		 * ç¤ºä¾‹ï¼š
+		 *   pushBits(0b101, 3) â†’ 1,0,1
 		 *
-		 * @param val    ´ıĞ´ÈëµÄÖµ
-		 * @param count  Ğ´ÈëµÄ bit Êı£¬´Ó val µÄ¸ßÎ»¿ªÊ¼
+		 * @param val    å¾…å†™å…¥çš„å€¼
+		 * @param count  å†™å…¥çš„ bit æ•°ï¼Œä» val çš„é«˜ä½å¼€å§‹
 		 */
 		void pushBits(uint32_t val, int count);
 
 		/**
-		 * @brief °´×Ö½ÚĞ´ÈëÊı¾İ£¨Ã¿×Ö½Ú 8 bit£¬¸ßÎ»ÔÚÇ°£©
+		 * @brief æŒ‰å­—èŠ‚å†™å…¥æ•°æ®ï¼ˆæ¯å­—èŠ‚ 8 bitï¼Œé«˜ä½åœ¨å‰ï¼‰
 		 *
-		 * ³£ÓÃÓÚ Byte Ä£Ê½Êı¾İĞ´Èë¡£
+		 * å¸¸ç”¨äº Byte æ¨¡å¼æ•°æ®å†™å…¥ã€‚
 		 *
-		 * @param bytes ×Ö½ÚÊı×é
+		 * @param bytes å­—èŠ‚æ•°ç»„
 		 */
 		void pushBytes(const std::vector<uint8_t>& bytes);
 
 		/**
-		 * @brief Çå¿Õ»º³åÇø
+		 * @brief æ¸…ç©ºç¼“å†²åŒº
 		 */
 		void clear() noexcept;
 
 		/**
-		 * @brief »ñÈ¡Ö¸¶¨Çø¼äµÄ bit ×ÓĞòÁĞ
+		 * @brief è·å–æŒ‡å®šåŒºé—´çš„ bit å­åºåˆ—
 		 *
-		 * ²»¸Ä±äÔ­ buffer£¬³£ÓÃÓÚ£º
-		 *   - RS ·Ö¿é
-		 *   - Debug / ²âÊÔÑéÖ¤
+		 * ä¸æ”¹å˜åŸ bufferï¼Œå¸¸ç”¨äºï¼š
+		 *   - RS åˆ†å—
+		 *   - Debug / æµ‹è¯•éªŒè¯
 		 *
-		 * @param start ÆğÊ¼ bit ÏÂ±ê
-		 * @param len   ĞèÒªµÄ bit ÊıÁ¿
-		 * @return      bit ÏòÁ¿£¨0 / 1£©
+		 * @param start èµ·å§‹ bit ä¸‹æ ‡
+		 * @param len   éœ€è¦çš„ bit æ•°é‡
+		 * @return      bit å‘é‡ï¼ˆ0 / 1ï¼‰
 		 */
 		std::vector<uint8_t> slice(size_t start, size_t len) const;
 
 		/**
-		 * @brief °´ 8 bit ´ò°üµ¼³öÎª×Ö½ÚÊı×é
+		 * @brief æŒ‰ 8 bit æ‰“åŒ…å¯¼å‡ºä¸ºå­—èŠ‚æ•°ç»„
 		 *
-		 * ¹æÔò£º
-		 *   - Ã¿ 8 ¸ö bit ×é³É 1 ¸ö×Ö½Ú
-		 *   - bit Ë³Ğò£º¸ßÎ»ÔÚÇ°
-		 *   - Èô bit Êı²»ÊÇ 8 µÄÕûÊı±¶£¬µ÷ÓÃ·½Ğè±£Ö¤ÒÑ²¹Æë
+		 * è§„åˆ™ï¼š
+		 *   - æ¯ 8 ä¸ª bit ç»„æˆ 1 ä¸ªå­—èŠ‚
+		 *   - bit é¡ºåºï¼šé«˜ä½åœ¨å‰
+		 *   - è‹¥ bit æ•°ä¸æ˜¯ 8 çš„æ•´æ•°å€ï¼Œè°ƒç”¨æ–¹éœ€ä¿è¯å·²è¡¥é½
 		 *
-		 * @return ×Ö½ÚÊı×é
+		 * @return å­—èŠ‚æ•°ç»„
 		 */
 		std::vector<uint8_t> toBytes() const;
 
 		/**
-		 * @brief »ñÈ¡×îºóÒ»¸ö bit
+		 * @brief è·å–æœ€åä¸€ä¸ª bit
 		 *
-		 * @return 0 »ò 1
+		 * @return 0 æˆ– 1
 		 */
 		uint8_t back() const noexcept;
 
 		/**
-		 * @brief »ñÈ¡ÄÚ²¿ bit Êı¾İµÄÖ»¶ÁÒıÓÃ
+		 * @brief è·å–å†…éƒ¨ bit æ•°æ®çš„åªè¯»å¼•ç”¨
 		 *
-		 * @return bit ÏòÁ¿£¨Ã¿¸öÔªËØÎª 0 »ò 1£©
+		 * @return bit å‘é‡ï¼ˆæ¯ä¸ªå…ƒç´ ä¸º 0 æˆ– 1ï¼‰
 		 */
 		const std::vector<uint8_t>& data() const noexcept;
 
 		/**
-		 * @brief »ñÈ¡µ±Ç° bit ÊıÁ¿
+		 * @brief è·å–å½“å‰ bit æ•°é‡
 		 */
 		size_t size() const noexcept;
 
 		/**
-		 * @brief Ëæ»ú·ÃÎÊ bit
+		 * @brief éšæœºè®¿é—® bit
 		 *
-		 * @param idx bit ÏÂ±ê
-		 * @return    0 »ò 1
+		 * @param idx bit ä¸‹æ ‡
+		 * @return    0 æˆ– 1
 		 */
 		uint8_t operator[](size_t idx) const noexcept { return m_data[idx]; }
 
 	private:
 		/**
-		 * @brief bit ´æ´¢ÈİÆ÷
+		 * @brief bit å­˜å‚¨å®¹å™¨
 		 *
-		 * Ã¿¸öÔªËØ±íÊ¾ 1 ¸ö bit£º
-		 *   - 0£º°×Ä£¿é
-		 *   - 1£ººÚÄ£¿é
+		 * æ¯ä¸ªå…ƒç´ è¡¨ç¤º 1 ä¸ª bitï¼š
+		 *   - 0ï¼šç™½æ¨¡å—
+		 *   - 1ï¼šé»‘æ¨¡å—
 		 *
-		 * ÕâÑùÉè¼ÆµÄÔ­Òò£º
-		 *   - ±ãÓÚµ÷ÊÔÓëÑéÖ¤
-		 *   - Âß¼­ÇåÎú£¬²»Óë×Ö½Ú¶ÔÆë¹æÔòñîºÏ
+		 * è¿™æ ·è®¾è®¡çš„åŸå› ï¼š
+		 *   - ä¾¿äºè°ƒè¯•ä¸éªŒè¯
+		 *   - é€»è¾‘æ¸…æ™°ï¼Œä¸ä¸å­—èŠ‚å¯¹é½è§„åˆ™è€¦åˆ
 		 */
 		std::vector<uint8_t> m_data;
 	};

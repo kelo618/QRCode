@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include <vector>
 #include <cstdint>
@@ -8,165 +8,163 @@
 namespace qr {
 
 	/**
-	 * @brief QR Code °æ±¾ÃèÊöÀà£¨Version 1 ~ 40£©
+	 * @brief QR Code ç‰ˆæœ¬æè¿°ç±»ï¼ˆVersion 1 ~ 40ï¼‰
 	 *
-	 * QRVersion ·â×°ÁËÓë¶şÎ¬Âë¡°°æ±¾¡±Ïà¹ØµÄËùÓĞ¾²Ì¬ĞÅÏ¢£¬°üÀ¨£º
-	 *   - Ä£¿é¾ØÕó³ß´ç
-	 *   - Alignment Pattern ÖĞĞÄ×ø±ê
-	 *   - Êı¾İÂë×ÖÈİÁ¿
-	 *   - ¾À´íÂë×ÖÊıÁ¿
-	 *   - Block ½á¹¹
+	 * QRVersion å°è£…äº†ä¸äºŒç»´ç â€œç‰ˆæœ¬â€ç›¸å…³çš„æ‰€æœ‰é™æ€ä¿¡æ¯ï¼ŒåŒ…æ‹¬ï¼š
+	 *   - æ¨¡å—çŸ©é˜µå°ºå¯¸
+	 *   - Alignment Pattern ä¸­å¿ƒåæ ‡
+	 *   - æ•°æ®ç å­—å®¹é‡
+	 *   - çº é”™ç å­—æ•°é‡
+	 *   - Block ç»“æ„
 	 *
-	 * Éè¼ÆÔ­Ôò£º
-	 *   - Ö»×ö¡¸²é±í + ¹æÔò¼ÆËã¡¹
-	 *   - ²»Éæ¼°ÈÎºÎ±àÂëÁ÷³Ì
-	 *   - ²»ÒÀÀµ QRMatrix µÄ¾ßÌåÄÚÈİ
+	 * è®¾è®¡åŸåˆ™ï¼š
+	 *   - åªåšã€ŒæŸ¥è¡¨ + è§„åˆ™è®¡ç®—ã€
+	 *   - ä¸æ¶‰åŠä»»ä½•ç¼–ç æµç¨‹
+	 *   - ä¸ä¾èµ– QRMatrix çš„å…·ä½“å†…å®¹
 	 *
-	 * Ê¹ÓÃÎ»ÖÃ£º
-	 *   - QREncoder£ºÈİÁ¿ÅĞ¶Ï / RS ²ÎÊı
-	 *   - QRFunctionPatterns£º»æÖÆ Alignment / Version Info
+	 * ä½¿ç”¨ä½ç½®ï¼š
+	 *   - QREncoderï¼šå®¹é‡åˆ¤æ–­ / RS å‚æ•°
+	 *   - QRFunctionPatternsï¼šç»˜åˆ¶ Alignment / Version Info
 	 */
 	class QRVersion {
 	public:
 		/**
-		 * @brief ¹¹ÔìÖ¸¶¨°æ±¾µÄ QRVersion
+		 * @brief æ„é€ æŒ‡å®šç‰ˆæœ¬çš„ QRVersion
 		 *
-		 * @param version QR °æ±¾ºÅ£¨1 ~ 40£©
+		 * @param version QR ç‰ˆæœ¬å·ï¼ˆ1 ~ 40ï¼‰
 		 *
-		 * ¹¹ÔìÊ±»á£º
-		 *   - ±£´æ°æ±¾ºÅ
-		 *   - Éú³É¸Ã°æ±¾µÄ Alignment Pattern ÖĞĞÄ×ø±ê±í
+		 * æ„é€ æ—¶ä¼šï¼š
+		 *   - ä¿å­˜ç‰ˆæœ¬å·
+		 *   - ç”Ÿæˆè¯¥ç‰ˆæœ¬çš„ Alignment Pattern ä¸­å¿ƒåæ ‡è¡¨
 		 *
-		 * ×¢Òâ£º
-		 *   - ²»»á¼ì²éÊı¾İÊÇ·ñ³¬³öÈİÁ¿
-		 *   - °æ±¾ºÏ·¨ĞÔÓ¦ÔÚÍâ²ã¿ØÖÆ
+		 * æ³¨æ„ï¼š
+		 *   - ä¸ä¼šæ£€æŸ¥æ•°æ®æ˜¯å¦è¶…å‡ºå®¹é‡
+		 *   - ç‰ˆæœ¬åˆæ³•æ€§åº”åœ¨å¤–å±‚æ§åˆ¶
 		 */
 		explicit QRVersion(int version);
 
 		/**
-		 * @brief »ñÈ¡°æ±¾ºÅ
+		 * @brief è·å–ç‰ˆæœ¬å·
 		 */
 		int version() const noexcept { return m_version; }
 
 		/**
-		 * @brief »ñÈ¡¸Ã°æ±¾¶şÎ¬ÂëµÄ¾ØÕó³ß´ç
+		 * @brief è·å–è¯¥ç‰ˆæœ¬äºŒç»´ç çš„çŸ©é˜µå°ºå¯¸
 		 *
-		 * ¼ÆËã¹«Ê½£¨ISO/IEC 18004£©£º
+		 * è®¡ç®—å…¬å¼ï¼ˆISO/IEC 18004ï¼‰ï¼š
 		 *   size = 21 + 4 * (version - 1)
 		 *
-		 * Ê¾Àı£º
-		 *   - Version 1 ¡ú 21
-		 *   - Version 2 ¡ú 25
+		 * ç¤ºä¾‹ï¼š
+		 *   - Version 1 â†’ 21
+		 *   - Version 2 â†’ 25
 		 */
 		int size() const noexcept;
 
 		/**
-		 * @brief »ñÈ¡ Alignment Pattern µÄÖĞĞÄ×ø±êÁĞ±í
+		 * @brief è·å– Alignment Pattern çš„ä¸­å¿ƒåæ ‡åˆ—è¡¨
 		 *
-		 * ·µ»ØÄÚÈİ£º
-		 *   - Ã¿¸öÔªËØ±íÊ¾Ò»¸öÖĞĞÄ×ø±ê£¨x »ò y£©
-		 *   - Êµ¼Ê»æÖÆÊ±ĞèÒª×öÁ½Á½×éºÏ (cx, cy)
+		 * è¿”å›å†…å®¹ï¼š
+		 *   - æ¯ä¸ªå…ƒç´ è¡¨ç¤ºä¸€ä¸ªä¸­å¿ƒåæ ‡ï¼ˆx æˆ– yï¼‰
+		 *   - å®é™…ç»˜åˆ¶æ—¶éœ€è¦åšä¸¤ä¸¤ç»„åˆ (cx, cy)
 		 *
-		 * ×¢Òâ£º
-		 *   - Version 1 ¸ÃÁĞ±íÎª¿Õ
-		 *   - ĞèÒª±Ü¿ª Finder Pattern ËùÔÚµÄÈı¸ö½Ç
+		 * æ³¨æ„ï¼š
+		 *   - Version 1 è¯¥åˆ—è¡¨ä¸ºç©º
+		 *   - éœ€è¦é¿å¼€ Finder Pattern æ‰€åœ¨çš„ä¸‰ä¸ªè§’
 		 */
 		const std::vector<int>& alignmentCenters() const noexcept {
 			return m_alignmentCenters;
 		}
 
 		/**
-		 * @brief ÅĞ¶ÏÊÇ·ñĞèÒª Version Information
+		 * @brief åˆ¤æ–­æ˜¯å¦éœ€è¦ Version Information
 		 *
-		 * ¹æÔò£º
-		 *   - Version >= 7 ²ÅĞèÒªĞ´ Version Info£¨18 bit£©
+		 * è§„åˆ™ï¼š
+		 *   - Version >= 7 æ‰éœ€è¦å†™ Version Infoï¼ˆ18 bitï¼‰
 		 *
-		 * Version Info Î»ÖÃ£º
-		 *   - ×óÏÂ½Ç
-		 *   - ÓÒÉÏ½Ç
+		 * Version Info ä½ç½®ï¼š
+		 *   - å·¦ä¸‹è§’
+		 *   - å³ä¸Šè§’
 		 */
 		bool hasVersionInfo() const noexcept {
 			return m_version >= 7;
 		}
 
-		// ================= Êı¾İÈİÁ¿Ïà¹Ø =================
+		// ================= æ•°æ®å®¹é‡ç›¸å…³ =================
 
 		/**
-		 * @brief »ñÈ¡Ö¸¶¨¾À´íµÈ¼¶ÏÂµÄÊı¾İÂë×Ö×ÜÊı
+		 * @brief è·å–æŒ‡å®šçº é”™ç­‰çº§ä¸‹çš„æ•°æ®ç å­—æ€»æ•°
 		 *
-		 * @param level ¾À´íµÈ¼¶£¨L / M / Q / H£©
+		 * @param level çº é”™ç­‰çº§ï¼ˆL / M / Q / Hï¼‰
 		 *
-		 * º¬Òå£º
-		 *   - Ö»°üº¬ Data Codewords
-		 *   - ²»°üº¬ EC Codewords
+		 * å«ä¹‰ï¼š
+		 *   - åªåŒ…å« Data Codewords
+		 *   - ä¸åŒ…å« EC Codewords
 		 *
-		 * Ê¹ÓÃÎ»ÖÃ£º
-		 *   - encodeDataBits£ºÅĞ¶Ï padding ÖÕÖ¹Î»ÖÃ
+		 * ä½¿ç”¨ä½ç½®ï¼š
+		 *   - encodeDataBitsï¼šåˆ¤æ–­ padding ç»ˆæ­¢ä½ç½®
 		 */
 		int totalDataCodewords(ECLevel level) const noexcept;
 
 		/**
-		 * @brief »ñÈ¡Ã¿¸ö Block ÖĞµÄ¾À´íÂë×ÖÊıÁ¿
+		 * @brief è·å–æ¯ä¸ª Block ä¸­çš„çº é”™ç å­—æ•°é‡
 		 *
-		 * @param level ¾À´íµÈ¼¶
+		 * @param level çº é”™ç­‰çº§
 		 *
-		 * ×¢Òâ£º
-		 *   - ²»Í¬°æ±¾ / µÈ¼¶¿ÉÄÜ²»Í¬
-		 *   - RS ±àÂëÊ±Ê¹ÓÃ
+		 * æ³¨æ„ï¼š
+		 *   - ä¸åŒç‰ˆæœ¬ / ç­‰çº§å¯èƒ½ä¸åŒ
+		 *   - RS ç¼–ç æ—¶ä½¿ç”¨
 		 */
 		int ecCodewordsPerBlock(ECLevel level) const noexcept;
 
 		/**
-		 * @brief »ñÈ¡Ö¸¶¨¾À´íµÈ¼¶ÏÂµÄ Block ÊıÁ¿
+		 * @brief è·å–æŒ‡å®šçº é”™ç­‰çº§ä¸‹çš„ Block æ•°é‡
 		 *
-		 * @param level ¾À´íµÈ¼¶
+		 * @param level çº é”™ç­‰çº§
 		 *
-		 * ËµÃ÷£º
-		 *   - QR Code ÔÊĞí¶à Block ½á¹¹
-		 *   - µ±Ç°½×¶ÎÄã¿ÉÒÔÖ»´¦Àí numBlocks = 1 µÄÇé¿ö
-		 *   - ºóĞøÉı¼¶¿ÉÖ±½Ó¸´ÓÃ¸Ã½Ó¿Ú
+		 * è¯´æ˜ï¼š
+		 *   - QR Code å…è®¸å¤š Block ç»“æ„
 		 */
 		int numBlocks(ECLevel level) const noexcept;
 
 	private:
-		int m_version; ///< QR °æ±¾ºÅ£¨1 ~ 40£©
+		int m_version; ///< QR ç‰ˆæœ¬å·ï¼ˆ1 ~ 40ï¼‰
 
 		/**
-		 * @brief Alignment Pattern ÖĞĞÄ×ø±ê±í
+		 * @brief Alignment Pattern ä¸­å¿ƒåæ ‡è¡¨
 		 *
-		 * Ê¾Àı£¨Version 2£©£º
+		 * ç¤ºä¾‹ï¼ˆVersion 2ï¼‰ï¼š
 		 *   [6, 18]
 		 *
-		 * Êµ¼Ê»æÖÆÊ±£º
-		 *   - ¶Ô centers ×öÁ½²ãÑ­»·
-		 *   - ÅÅ³ıÓë Finder ÖØµşµÄÈı´¦
+		 * å®é™…ç»˜åˆ¶æ—¶ï¼š
+		 *   - å¯¹ centers åšä¸¤å±‚å¾ªç¯
+		 *   - æ’é™¤ä¸ Finder é‡å çš„ä¸‰å¤„
 		 */
 		std::vector<int> m_alignmentCenters;
 
 		/**
-		 * @brief µ¥°æ±¾µ¥¾À´íµÈ¼¶µÄÈİÁ¿ĞÅÏ¢
+		 * @brief å•ç‰ˆæœ¬å•çº é”™ç­‰çº§çš„å®¹é‡ä¿¡æ¯
 		 *
-		 * ¶ÔÓ¦ QR ±ê×¼ÖĞµÄ Table 7
+		 * å¯¹åº” QR æ ‡å‡†ä¸­çš„ Table 7
 		 */
 		struct VersionInfo {
-			int totalDataCodewords;    ///< Êı¾İÂë×ÖÊıÁ¿
-			int ecCodewordsPerBlock;   ///< Ã¿ Block µÄ EC Âë×ÖÊıÁ¿
-			int numBlocks;             ///< Block ÊıÁ¿
+			int totalDataCodewords;    ///< æ•°æ®ç å­—æ•°é‡
+			int ecCodewordsPerBlock;   ///< æ¯ Block çš„ EC ç å­—æ•°é‡
+			int numBlocks;             ///< Block æ•°é‡
 		};
 
 		/**
-		 * @brief QR °æ±¾ÈİÁ¿²é±í
+		 * @brief QR ç‰ˆæœ¬å®¹é‡æŸ¥è¡¨
 		 *
-		 * Ë÷Òı·½Ê½£º
+		 * ç´¢å¼•æ–¹å¼ï¼š
 		 *   VERSION_TABLE[version - 1][ecLevel]
 		 *
-		 * Î¬¶È£º
-		 *   - 40 ¸ö°æ±¾
-		 *   - 4 ÖÖ¾À´íµÈ¼¶£¨L, M, Q, H£©
+		 * ç»´åº¦ï¼š
+		 *   - 40 ä¸ªç‰ˆæœ¬
+		 *   - 4 ç§çº é”™ç­‰çº§ï¼ˆL, M, Q, Hï¼‰
 		 *
-		 * ËµÃ÷£º
-		 *   - ËùÓĞÈİÁ¿ / RS ²ÎÊı¾ùÀ´×Ô´Ë±í
-		 *   - ²»Ó¦ÔÚÔËĞĞÆÚ¶¯Ì¬Éú³É
+		 * è¯´æ˜ï¼š
+		 *   - æ‰€æœ‰å®¹é‡ / RS å‚æ•°å‡æ¥è‡ªæ­¤è¡¨
+		 *   - ä¸åº”åœ¨è¿è¡ŒæœŸåŠ¨æ€ç”Ÿæˆ
 		 */
 		static const VersionInfo VERSION_TABLE[40][4];
 	};

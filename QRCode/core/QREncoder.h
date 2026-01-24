@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <string>
 
 #include "../core/QRMatrix.h"
@@ -11,104 +11,106 @@
 #include "../ec/ReedSolomon.h"
 #include "../mask/Penalty.h"
 
+
 namespace qr {
 
 	/**
-	 * @brief QR Code ±àÂëÆ÷£¨¸ß²ãµ÷¶ÈÀà£©
+	 * @brief QR Code ç¼–ç å™¨ï¼ˆé«˜å±‚è°ƒåº¦ç±»ï¼‰
 	 *
-	 * QREncoder ÊÇÕû¸ö¶şÎ¬ÂëÉú³ÉÁ÷³ÌµÄ¡°×Ü¿Ø¡±£º
-	 *   - ¾ö¶¨Ê¹ÓÃÄÄ¸ö°æ±¾£¨µ±Ç°½×¶Î¿É¹Ì¶¨»ò²ßÂÔÑ¡Ôñ£©
-	 *   - µ÷ÓÃ¸÷×ÓÄ£¿éÍê³ÉÊı¾İ±àÂë¡¢¾À´í¡¢Ìî³ä¡¢mask¡¢format ĞÅÏ¢
-	 *   - ¶ÔÍâÖ»±©Â¶ encode ½Ó¿Ú£¬Òş²ØËùÓĞÊµÏÖÏ¸½Ú
+	 * QREncoder æ˜¯æ•´ä¸ªäºŒç»´ç ç”Ÿæˆæµç¨‹çš„â€œæ€»æ§â€ï¼š
+	 *   - å†³å®šä½¿ç”¨å“ªä¸ªç‰ˆæœ¬
+	 *   - è°ƒç”¨å„å­æ¨¡å—å®Œæˆæ•°æ®ç¼–ç ã€çº é”™ã€å¡«å……ã€maskã€format ä¿¡æ¯
+	 *   - å¯¹å¤–åªæš´éœ² encode æ¥å£ï¼Œéšè—æ‰€æœ‰å®ç°ç»†èŠ‚
 	 *
-	 * Éè¼ÆÔ­Ôò£º
-	 *   - ²»Ö±½Ó²Ù×÷ÏñËØäÖÈ¾
-	 *   - ²»°üº¬ UI / OpenCV µÈÂß¼­
-	 *   - Ö»¸ºÔğ¡¸Ğ­Òé²ã¡¹¶şÎ¬Âë¾ØÕóµÄ¹¹½¨
+	 * è®¾è®¡åŸåˆ™ï¼š
+	 *   - ä¸ç›´æ¥æ“ä½œåƒç´ æ¸²æŸ“
+	 *   - ä¸åŒ…å« UI / OpenCV ç­‰é€»è¾‘
+	 *   - åªè´Ÿè´£ã€Œåè®®å±‚ã€äºŒç»´ç çŸ©é˜µçš„æ„å»º
 	 *
-	 * ×îÖÕ²úÎï£º
-	 *   - ·µ»ØÒ»¸öÒÑ¾­Íê³É£º
+	 * æœ€ç»ˆäº§ç‰©ï¼š
+	 *   - è¿”å›ä¸€ä¸ªå·²ç»å®Œæˆï¼š
 	 *       * Function Pattern
-	 *       * Data + EC Ìî³ä
-	 *       * Mask Ó¦ÓÃ
-	 *       * Format Information Ğ´Èë
-	 *     µÄ QRMatrix
+	 *       * Data + EC å¡«å……
+	 *       * Mask åº”ç”¨
+	 *       * Format Information å†™å…¥
+	 *     çš„ QRMatrix
 	 */
 	class QREncoder {
 	public:
 		/**
-		 * @brief Ä¬ÈÏ¹¹Ôìº¯Êı
+		 * @brief é»˜è®¤æ„é€ å‡½æ•°
 		 *
-		 * µ±Ç° QREncoder ²»³ÖÓĞ°æ±¾¡¢Êı¾İµÈ×´Ì¬£¬
-		 * ½ö×÷ÎªÁ÷³Ìµ÷¶ÈÆ÷Ê¹ÓÃ£¬Òò´Ë£º
-		 *   - Ê¹ÓÃÄ¬ÈÏ¹¹Ôìº¯Êı¼´¿É
-		 *   - ¿É°²È«¸´ÓÃÍ¬Ò»¸öÊµÀı¶à´Îµ÷ÓÃ encode
+		 * å½“å‰ QREncoder ä¸æŒæœ‰ç‰ˆæœ¬ã€æ•°æ®ç­‰çŠ¶æ€ï¼Œ
+		 * ä»…ä½œä¸ºæµç¨‹è°ƒåº¦å™¨ä½¿ç”¨ï¼Œå› æ­¤ï¼š
+		 *   - ä½¿ç”¨é»˜è®¤æ„é€ å‡½æ•°å³å¯
+		 *   - å¯å®‰å…¨å¤ç”¨åŒä¸€ä¸ªå®ä¾‹å¤šæ¬¡è°ƒç”¨ encode
 		 */
 		QREncoder() = default;
 
 		/**
-		 * @brief ±àÂë×Ö·û´®Îª QR Code ¾ØÕó£¨Ö÷Èë¿Ú£©
+		 * @brief ç¼–ç å­—ç¬¦ä¸²ä¸º QR Code çŸ©é˜µï¼ˆä¸»å…¥å£ï¼‰
 		 *
-		 * ÍêÕûÖ´ĞĞÒÔÏÂÁ÷³Ì£º
-		 *   1. Ñ¡Ôñ QRVersion£¨µ±Ç°ÊµÏÖ¿É¹Ì¶¨Îª Version 2£©
-		 *   2. ´´½¨ QRMatrix ²¢Çå¿Õ
-		 *   3. »æÖÆËùÓĞ Function Patterns
+		 * å®Œæ•´æ‰§è¡Œä»¥ä¸‹æµç¨‹ï¼š
+		 *   1. é€‰æ‹© QRVersion
+		 *   2. åˆ›å»º QRMatrix å¹¶æ¸…ç©º
+		 *   3. ç»˜åˆ¶æ‰€æœ‰ Function Patterns
 		 *      - Finder + Separator
 		 *      - Timing Pattern
 		 *      - Alignment Pattern
-		 *      - Format ĞÅÏ¢Õ¼Î»
-		 *   4. ½«ÊäÈë×Ö·û´®°´ Byte Ä£Ê½±àÂëÎª bit Á÷
-		 *   5. ½øĞĞ Reed-Solomon ¾À´í±àÂë
-		 *   6. Éú³É Data Path ²¢Ìî³ä Data + EC bits
-		 *   7. ³¢ÊÔ 8 ÖÖ Mask£¬¼ÆËã Penalty£¬Ñ¡Ôñ×îÓÅ Mask
-		 *   8. Ó¦ÓÃ×î¼Ñ Mask
-		 *   9. Ğ´Èë Format Information£¨ECLevel + MaskId£©
+		 *      - Format ä¿¡æ¯å ä½
+		 *   4. å°†è¾“å…¥å­—ç¬¦ä¸²æŒ‰ Byte æ¨¡å¼ç¼–ç ä¸º bit æµ
+		 *   5. è¿›è¡Œ Reed-Solomon çº é”™ç¼–ç 
+		 *   6. ç”Ÿæˆ Data Path å¹¶å¡«å…… Data + EC bits
+		 *   7. å°è¯• 8 ç§ Maskï¼Œè®¡ç®— Penaltyï¼Œé€‰æ‹©æœ€ä¼˜ Mask
+		 *   8. åº”ç”¨æœ€ä½³ Mask
+		 *   9. å†™å…¥ Format Informationï¼ˆECLevel + MaskIdï¼‰
 		 *
-		 * @param text    ÊäÈë×Ö·û´®£¨Byte Ä£Ê½£©
-		 * @param ecLevel ¾À´í¼¶±ğ£¨L / M / Q / H£©
-		 * @return        ÍêÕû±àÂëºóµÄ QRMatrix
+		 * @param text    è¾“å…¥å­—ç¬¦ä¸²ï¼ˆByte æ¨¡å¼ï¼‰
+		 * @param ecLevel çº é”™çº§åˆ«ï¼ˆL / M / Q / Hï¼‰
+		 * @return        å®Œæ•´ç¼–ç åçš„ QRMatrix
 		 */
+
 		QRMatrix encode(
 			const std::string& text,
 			ECLevel ecLevel
 		);
 
 		/*
-		 * @brief Ö±½ÓÊäÈë×Ö½ÚÁ÷½øĞĞ±àÂë£¨Ô¤Áô½Ó¿Ú£©
+		 * @brief ç›´æ¥è¾“å…¥å­—èŠ‚æµè¿›è¡Œç¼–ç ï¼ˆé¢„ç•™æ¥å£ï¼‰
 		 *
-		 * Éè¼ÆËµÃ÷£º
-		 *   - Î´À´¿ÉÖ§³Ö Structured Append / ECI / Binary Ä£Ê½
-		 *   - µ±Ç°½×¶ÎÔİ²»ÆôÓÃ
+		 * è®¾è®¡è¯´æ˜ï¼š
+		 *   - æœªæ¥å¯æ”¯æŒ Structured Append / ECI / Binary æ¨¡å¼
+		 *   - å½“å‰é˜¶æ®µæš‚ä¸å¯ç”¨
 		 */
 		 // QRMatrix encode(const std::vector<uint8_t>& data);
 
 	private:
-		// ================= ÄÚ²¿×Ó²½Öè =================
+		// ================= å†…éƒ¨å­æ­¥éª¤ =================
 
 		/**
-		 * @brief ½«ÊäÈë×Ö·û´®±àÂëÎªÊı¾İ bit Á÷£¨º¬ RS ¾À´í£©
+		 * @brief å°†è¾“å…¥å­—ç¬¦ä¸²ç¼–ç ä¸ºæ•°æ® bit æµï¼ˆå« RS çº é”™ï¼‰
 		 *
-		 * ¹¦ÄÜËµÃ÷£º
-		 *   - Ê¹ÓÃ Byte Ä£Ê½£º
+		 * åŠŸèƒ½è¯´æ˜ï¼š
+		 *   - ä½¿ç”¨ Byte æ¨¡å¼ï¼š
 		 *       * Mode Indicator (0100)
 		 *       * Character Count Indicator
 		 *       * Data bytes
-		 *   - ¸ù¾İ QRVersion + ECLevel£º
-		 *       * ¼ÆËã×î´óÊı¾İÈİÁ¿
-		 *       * Ìí¼Ó Terminator
-		 *       * Pad µ½×Ö½Ú±ß½ç
-		 *       * Ìî³ä 0xEC / 0x11
-		 *   - µ÷ÓÃ ReedSolomon Éú³É EC Codewords
-		 *   - °´¹æ·¶Ë³ĞòºÏ²¢ Data + EC
+		 *   - æ ¹æ® QRVersion + ECLevelï¼š
+		 *       * è®¡ç®—æœ€å¤§æ•°æ®å®¹é‡
+		 *       * æ·»åŠ  Terminator
+		 *       * Pad åˆ°å­—èŠ‚è¾¹ç•Œ
+		 *       * å¡«å…… 0xEC / 0x11
+		 *   - è°ƒç”¨ ReedSolomon ç”Ÿæˆ EC Codewords
+		 *   - æŒ‰è§„èŒƒé¡ºåºåˆå¹¶ Data + EC
 		 *
-		 * ×¢Òâ£º
-		 *   - ´Ëº¯ÊıÖ»¸ºÔğ bit Á÷¹¹Ôì
-		 *   - ²»¹ØĞÄ¾ØÕó×ø±ê¡¢²»Ó¦ÓÃ mask
+		 * æ³¨æ„ï¼š
+		 *   - æ­¤å‡½æ•°åªè´Ÿè´£ bit æµæ„é€ 
+		 *   - ä¸å…³å¿ƒçŸ©é˜µåæ ‡ã€ä¸åº”ç”¨ mask
 		 *
-		 * @param text    ÊäÈë×Ö·û´®
-		 * @param version µ±Ç° QRVersion
-		 * @param ecLevel ¾À´í¼¶±ğ
-		 * @return        ÍêÕûµÄÊı¾İ bit Á÷£¨Data + EC£©
+		 * @param text    è¾“å…¥å­—ç¬¦ä¸²
+		 * @param version å½“å‰ QRVersion
+		 * @param ecLevel çº é”™çº§åˆ«
+		 * @return        å®Œæ•´çš„æ•°æ® bit æµï¼ˆData + ECï¼‰
 		 */
 		QRBitBuffer encodeDataBits(
 			const std::string& text,
@@ -117,24 +119,24 @@ namespace qr {
 		);
 
 		/**
-		 * @brief Ñ¡Ôñ Penalty ×îĞ¡µÄ Mask
+		 * @brief é€‰æ‹© Penalty æœ€å°çš„ Mask
 		 *
-		 * Ëã·¨Á÷³Ì£º
-		 *   - ÒÔ base ¾ØÕó£¨½ö Function Pattern£©Îª»ù´¡
-		 *   - ¶Ô 8 ÖÖ Mask£º
-		 *       1. ¿½±´ base
-		 *       2. Ìî³äÊı¾İ bits
-		 *       3. Ó¦ÓÃ Mask
-		 *       4. ¼ÆËã Penalty
-		 *   - ·µ»Ø penalty ×îĞ¡µÄ maskId
+		 * ç®—æ³•æµç¨‹ï¼š
+		 *   - ä»¥ base çŸ©é˜µï¼ˆä»… Function Patternï¼‰ä¸ºåŸºç¡€
+		 *   - å¯¹ 8 ç§ Maskï¼š
+		 *       1. æ‹·è´ base
+		 *       2. å¡«å……æ•°æ® bits
+		 *       3. åº”ç”¨ Mask
+		 *       4. è®¡ç®— Penalty
+		 *   - è¿”å› penalty æœ€å°çš„ maskId
 		 *
-		 * ×¢Òâ£º
-		 *   - ²»Ğ´ Format Information£¨·ñÔò»áÓ°Ïì penalty£©
-		 *   - base ±ØĞë²»°üº¬ÈÎºÎ Data bit
+		 * æ³¨æ„ï¼š
+		 *   - ä¸å†™ Format Informationï¼ˆå¦åˆ™ä¼šå½±å“ penaltyï¼‰
+		 *   - base å¿…é¡»ä¸åŒ…å«ä»»ä½• Data bit
 		 *
-		 * @param base ÒÑ»æÖÆ Function Pattern µÄ»ù´¡¾ØÕó
-		 * @param bits ÍêÕûÊı¾İ bit Á÷
-		 * @return     ×îÓÅ maskId£¨0 ~ 7£©
+		 * @param base å·²ç»˜åˆ¶ Function Pattern çš„åŸºç¡€çŸ©é˜µ
+		 * @param bits å®Œæ•´æ•°æ® bit æµ
+		 * @return     æœ€ä¼˜ maskIdï¼ˆ0 ~ 7ï¼‰
 		 */
 		int selectBestMask(
 			const QRMatrix& base,
@@ -143,12 +145,12 @@ namespace qr {
 
 	private:
 		/**
-		 * @brief Mask ¼¯ºÏ¶ÔÏó
+		 * @brief Mask é›†åˆå¯¹è±¡
 		 *
-		 * ËµÃ÷£º
-		 *   - ¸ºÔğ¹ÜÀí 8 ÖÖ Mask Pattern
-		 *   - apply(maskId, matrix) Îª·Ç¾²Ì¬³ÉÔ±º¯Êı
-		 *   - QREncoder ³ÖÓĞÒ»¸öÊµÀı¼´¿É
+		 * è¯´æ˜ï¼š
+		 *   - è´Ÿè´£ç®¡ç† 8 ç§ Mask Pattern
+		 *   - apply(maskId, matrix) ä¸ºéé™æ€æˆå‘˜å‡½æ•°
+		 *   - QREncoder æŒæœ‰ä¸€ä¸ªå®ä¾‹å³å¯
 		 */
 		MaskSet maskSet;
 	};

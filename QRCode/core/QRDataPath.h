@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <vector>
 #include <utility>
 #include "../core/QRMatrix.h"
@@ -6,45 +6,45 @@
 namespace qr {
 
 	/**
-	 * @brief Éú³É QR Code µÄÊı¾İÄ£¿éÌî³äÂ·¾¶£¨Data Path£©
+	 * @brief ç”Ÿæˆ QR Code çš„æ•°æ®æ¨¡å—å¡«å……è·¯å¾„ï¼ˆData Pathï¼‰
 	 *
-	 * °´ÕÕ QR Code ¹æ·¶£¬´ÓÓÒÏÂ½Ç¿ªÊ¼£¬ÒÔ¡¸Á½ÁĞÒ»×é¡¹µÄ·½Ê½£¬
-	 * ½øĞĞÉÏÏÂ½»ÌæµÄ¾â³İĞÎÉ¨Ãè£¬Éú³ÉËùÓĞ¿ÉĞ´Èë¡°Êı¾İÄ£¿é¡±µÄ×ø±êĞòÁĞ¡£
+	 * æŒ‰ç…§ QR Code è§„èŒƒï¼Œä»å³ä¸‹è§’å¼€å§‹ï¼Œä»¥ã€Œä¸¤åˆ—ä¸€ç»„ã€çš„æ–¹å¼ï¼Œ
+	 * è¿›è¡Œä¸Šä¸‹äº¤æ›¿çš„é”¯é½¿å½¢æ‰«æï¼Œç”Ÿæˆæ‰€æœ‰å¯å†™å…¥â€œæ•°æ®æ¨¡å—â€çš„åæ ‡åºåˆ—ã€‚
 	 *
-	 * ¹Ø¼ü¹æÔò£º
-	 *   - ´Ó×îÓÒ²àÁĞ¿ªÊ¼£¬Ïò×óÃ¿´ÎÒÆ¶¯ 2 ÁĞ
-	 *   - ´¹Ö±·½Ïò£ºÒ»ÁĞÏòÉÏ¡¢Ò»ÁĞÏòÏÂ½»Ìæ
-	 *   - Ìø¹ıËùÓĞ·Ç Data Ä£¿é£º
+	 * å…³é”®è§„åˆ™ï¼š
+	 *   - ä»æœ€å³ä¾§åˆ—å¼€å§‹ï¼Œå‘å·¦æ¯æ¬¡ç§»åŠ¨ 2 åˆ—
+	 *   - å‚ç›´æ–¹å‘ï¼šä¸€åˆ—å‘ä¸Šã€ä¸€åˆ—å‘ä¸‹äº¤æ›¿
+	 *   - è·³è¿‡æ‰€æœ‰é Data æ¨¡å—ï¼š
 	 *       * Finder Pattern
 	 *       * Separator
 	 *       * Timing Pattern
 	 *       * Alignment Pattern
-	 *       * Format / Version ĞÅÏ¢Çø
-	 *   - x == 6 µÄÕûÁĞĞèÒªÌø¹ı£¨Vertical Timing Pattern£©
+	 *       * Format / Version ä¿¡æ¯åŒº
+	 *   - x == 6 çš„æ•´åˆ—éœ€è¦è·³è¿‡ï¼ˆVertical Timing Patternï¼‰
 	 *
-	 * ¸Ãº¯ÊıÖ»¸ºÔğ¡°Â·¾¶Éú³É¡±£¬²»¹ØĞÄ bit ÄÚÈİ¡£
+	 * è¯¥å‡½æ•°åªè´Ÿè´£â€œè·¯å¾„ç”Ÿæˆâ€ï¼Œä¸å…³å¿ƒ bit å†…å®¹ã€‚
 	 *
-	 * @param matrix ÒÑÍê³É Function Pattern Ô¤±ê¼ÇµÄ QRMatrix
-	 * @return       °´Ìî³äË³ĞòÅÅÁĞµÄ (x, y) ×ø±êÁĞ±í
+	 * @param matrix å·²å®Œæˆ Function Pattern é¢„æ ‡è®°çš„ QRMatrix
+	 * @return       æŒ‰å¡«å……é¡ºåºæ’åˆ—çš„ (x, y) åæ ‡åˆ—è¡¨
 	 */
 	std::vector<std::pair<int, int>> generateDataPath(const QRMatrix& matrix);
 
 	/**
-	 * @brief ½« bit Á÷°´ Data Path Ë³ĞòĞ´Èë QRMatrix
+	 * @brief å°† bit æµæŒ‰ Data Path é¡ºåºå†™å…¥ QRMatrix
 	 *
-	 * ¹¦ÄÜËµÃ÷£º
-	 *   - °´ path ÖĞµÄ×ø±êË³Ğò£¬½« bits Ğ´Èë¾ØÕó
-	 *   - bits[i] ¡ú path[i]
-	 *   - ½öĞ´Èë Data Ä£¿é£¬²»¸²¸Ç Function Ä£¿é
+	 * åŠŸèƒ½è¯´æ˜ï¼š
+	 *   - æŒ‰ path ä¸­çš„åæ ‡é¡ºåºï¼Œå°† bits å†™å…¥çŸ©é˜µ
+	 *   - bits[i] â†’ path[i]
+	 *   - ä»…å†™å…¥ Data æ¨¡å—ï¼Œä¸è¦†ç›– Function æ¨¡å—
 	 *
-	 * ×¢ÒâÊÂÏî£º
-	 *   - Ğ´ÈëÊıÁ¿È¡ path.size() Óë bits.size() µÄ×îĞ¡Öµ
-	 *   - role »á±»Ã÷È·±ê¼ÇÎª ModuleRole::Data
-	 *   - ²»½øĞĞ mask ²Ù×÷£¨mask ÔÚºóĞø½×¶ÎÍ³Ò»´¦Àí£©
+	 * æ³¨æ„äº‹é¡¹ï¼š
+	 *   - å†™å…¥æ•°é‡å– path.size() ä¸ bits.size() çš„æœ€å°å€¼
+	 *   - role ä¼šè¢«æ˜ç¡®æ ‡è®°ä¸º ModuleRole::Data
+	 *   - ä¸è¿›è¡Œ mask æ“ä½œï¼ˆmask åœ¨åç»­é˜¶æ®µç»Ÿä¸€å¤„ç†ï¼‰
 	 *
-	 * @param matrix Ä¿±ê QRMatrix
-	 * @param path   ÓÉ generateDataPath Éú³ÉµÄÊı¾İÂ·¾¶
-	 * @param bits   bit Á÷£¨0 / 1£©
+	 * @param matrix ç›®æ ‡ QRMatrix
+	 * @param path   ç”± generateDataPath ç”Ÿæˆçš„æ•°æ®è·¯å¾„
+	 * @param bits   bit æµï¼ˆ0 / 1ï¼‰
 	 */
 	void fillDataBits(
 		QRMatrix& matrix,
@@ -53,16 +53,16 @@ namespace qr {
 	);
 
 	/**
-	 * @brief µ÷ÊÔÊä³ö Data Path ×ø±êË³Ğò
+	 * @brief è°ƒè¯•è¾“å‡º Data Path åæ ‡é¡ºåº
 	 *
-	 * ÓÃÓÚÑéÖ¤£º
-	 *   - É¨ÃèË³ĞòÊÇ·ñ·ûºÏ¹æ·¶
-	 *   - ÊÇ·ñÕıÈ·Ìø¹ı Function Ä£¿é
-	 *   - Â·¾¶ÊıÁ¿ÊÇ·ñÓë data module count Ò»ÖÂ
+	 * ç”¨äºéªŒè¯ï¼š
+	 *   - æ‰«æé¡ºåºæ˜¯å¦ç¬¦åˆè§„èŒƒ
+	 *   - æ˜¯å¦æ­£ç¡®è·³è¿‡ Function æ¨¡å—
+	 *   - è·¯å¾„æ•°é‡æ˜¯å¦ä¸ data module count ä¸€è‡´
 	 *
-	 * ½¨Òé½öÔÚ Debug / Test ³¡¾°Ê¹ÓÃ¡£
+	 * å»ºè®®ä»…åœ¨ Debug / Test åœºæ™¯ä½¿ç”¨ã€‚
 	 *
-	 * @param path Êı¾İÂ·¾¶×ø±êÁĞ±í
+	 * @param path æ•°æ®è·¯å¾„åæ ‡åˆ—è¡¨
 	 */
 	void debugPrintPath(const std::vector<std::pair<int, int>>& path);
 

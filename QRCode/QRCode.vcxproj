@@ -145,9 +145,6 @@
     <ClCompile Include="mask\MaskSet.cpp" />
     <ClCompile Include="mask\Penalty.cpp" />
     <ClCompile Include="render\OpenCVRenderer.cpp" />
-    <ClCompile Include="tests\test_bitbuffer.cpp" />
-    <ClCompile Include="tests\test_format_info.cpp" />
-    <ClCompile Include="tests\test_rs.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core\FormatInfo.h" />
@@ -164,8 +161,6 @@
     <ClInclude Include="mask\Penalty.h" />
     <ClInclude Include="render\IRenderer.h" />
     <ClInclude Include="render\OpenCVRenderer.h" />
-    <ClInclude Include="util\BitUtils.h" />
-    <ClInclude Include="util\DebugDump.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

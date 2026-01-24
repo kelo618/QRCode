@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include <vector>
 #include <cstdint>
@@ -7,117 +7,117 @@
 namespace qr {
 
 	/**
-	 * @brief Ä£¿é½ÇÉ«±ê¼Ç
+	 * @brief æ¨¡å—è§’è‰²æ ‡è®°
 	 *
-	 * ÓÃÓÚÇø·Ö¶şÎ¬Âë¾ØÕóÖĞ£º
-	 *   - Data     : Êı¾İ / ¾À´íÂëÄ£¿é£¨»á²ÎÓë Mask£©
-	 *   - Function : ¹¦ÄÜÄ£¿é£¨Finder / Timing / Alignment / Format µÈ£©
+	 * ç”¨äºåŒºåˆ†äºŒç»´ç çŸ©é˜µä¸­ï¼š
+	 *   - Data     : æ•°æ® / çº é”™ç æ¨¡å—ï¼ˆä¼šå‚ä¸ Maskï¼‰
+	 *   - Function : åŠŸèƒ½æ¨¡å—ï¼ˆFinder / Timing / Alignment / Format ç­‰ï¼‰
 	 *
-	 * Éè¼ÆÄ¿µÄ£º
-	 *   - Data Óë Function ÔÚÌî³ä¡¢Mask¡¢Penalty ¼ÆËãÊ±ÓĞÍêÈ«²»Í¬µÄ¹æÔò
-	 *   - Ã÷È·Çø·Ö½ÇÉ«¿ÉÒÔ±ÜÃâ Data ¸²¸Ç¹¦ÄÜÇø
+	 * è®¾è®¡ç›®çš„ï¼š
+	 *   - Data ä¸ Function åœ¨å¡«å……ã€Maskã€Penalty è®¡ç®—æ—¶æœ‰å®Œå…¨ä¸åŒçš„è§„åˆ™
+	 *   - æ˜ç¡®åŒºåˆ†è§’è‰²å¯ä»¥é¿å… Data è¦†ç›–åŠŸèƒ½åŒº
 	 */
 	enum class ModuleRole : uint8_t {
-		Data = 0,     ///< Êı¾İÄ£¿é£¨°üº¬ Data + EC£©
-		Function = 1  ///< ¹¦ÄÜÄ£¿é£¨²»²ÎÓë Mask£©
+		Data = 0,     ///< æ•°æ®æ¨¡å—ï¼ˆåŒ…å« Data + ECï¼‰
+		Function = 1  ///< åŠŸèƒ½æ¨¡å—ï¼ˆä¸å‚ä¸ Maskï¼‰
 	};
 
 	/**
-	 * @brief QR Code Ä£¿é¾ØÕó£¨ºËĞÄÊı¾İ½á¹¹£©
+	 * @brief QR Code æ¨¡å—çŸ©é˜µï¼ˆæ ¸å¿ƒæ•°æ®ç»“æ„ï¼‰
 	 *
-	 * QRMatrix ±íÊ¾Ò»¸ö size ¡Á size µÄ¶şÎ¬ÂëÄ£¿é¾ØÕó£¬
-	 * ÊÇÕû¸ö±àÂëÁ÷³ÌÖĞ×îºËĞÄµÄ½á¹¹¡£
+	 * QRMatrix è¡¨ç¤ºä¸€ä¸ª size Ã— size çš„äºŒç»´ç æ¨¡å—çŸ©é˜µï¼Œ
+	 * æ˜¯æ•´ä¸ªç¼–ç æµç¨‹ä¸­æœ€æ ¸å¿ƒçš„ç»“æ„ã€‚
 	 *
-	 * Éè¼ÆÌØµã£º
-	 *   - value Óë role ·ÖÀë´æ´¢£¨SoA£©
-	 *   - Á¬ĞøÄÚ´æ£¬cache-friendly
-	 *   - ËùÓĞ×ø±êÍ³Ò»Ê¹ÓÃ (x, y)£¬×óÉÏ½ÇÎª (0, 0)
+	 * è®¾è®¡ç‰¹ç‚¹ï¼š
+	 *   - value ä¸ role åˆ†ç¦»å­˜å‚¨ï¼ˆSoAï¼‰
+	 *   - è¿ç»­å†…å­˜ï¼Œcache-friendly
+	 *   - æ‰€æœ‰åæ ‡ç»Ÿä¸€ä½¿ç”¨ (x, y)ï¼Œå·¦ä¸Šè§’ä¸º (0, 0)
 	 *
-	 * Ö°Ôğ·¶Î§£º
-	 *   - ´æ´¢Ä£¿éÖµ£¨ºÚ / °×£©
-	 *   - ±ê¼ÇÄ£¿é½ÇÉ«£¨Data / Function£©
-	 *   - »æÖÆËùÓĞ Function Pattern
+	 * èŒè´£èŒƒå›´ï¼š
+	 *   - å­˜å‚¨æ¨¡å—å€¼ï¼ˆé»‘ / ç™½ï¼‰
+	 *   - æ ‡è®°æ¨¡å—è§’è‰²ï¼ˆData / Functionï¼‰
+	 *   - ç»˜åˆ¶æ‰€æœ‰ Function Pattern
 	 *
-	 * ²»¸ºÔğ£º
-	 *   - Mask Âß¼­
-	 *   - Penalty ¼ÆËã
-	 *   - äÖÈ¾£¨OpenCV / UI£©
+	 * ä¸è´Ÿè´£ï¼š
+	 *   - Mask é€»è¾‘
+	 *   - Penalty è®¡ç®—
+	 *   - æ¸²æŸ“ï¼ˆOpenCV / UIï¼‰
 	 */
 	class QRMatrix {
 	public:
 		/**
-		 * @brief ¹¹ÔìÖ¸¶¨³ß´çµÄ QRMatrix
+		 * @brief æ„é€ æŒ‡å®šå°ºå¯¸çš„ QRMatrix
 		 *
-		 * @param size ¾ØÕó±ß³¤£¨ÀıÈç Version 2 Îª 25£©
+		 * @param size çŸ©é˜µè¾¹é•¿ï¼ˆä¾‹å¦‚ Version 2 ä¸º 25ï¼‰
 		 *
-		 * ³õÊ¼»¯×´Ì¬£º
-		 *   - ËùÓĞÄ£¿é value = 0£¨°×£©
-		 *   - ËùÓĞÄ£¿é role  = Data
+		 * åˆå§‹åŒ–çŠ¶æ€ï¼š
+		 *   - æ‰€æœ‰æ¨¡å— value = 0ï¼ˆç™½ï¼‰
+		 *   - æ‰€æœ‰æ¨¡å— role  = Data
 		 *
-		 * ×¢Òâ£º
-		 *   - Function Pattern ±ØĞëÏÔÊ½»æÖÆ²¢ÉèÖÃ role
+		 * æ³¨æ„ï¼š
+		 *   - Function Pattern å¿…é¡»æ˜¾å¼ç»˜åˆ¶å¹¶è®¾ç½® role
 		 */
 		explicit QRMatrix(int size);
 
 		/**
-		 * @brief ·µ»Ø¾ØÕó³ß´ç
+		 * @brief è¿”å›çŸ©é˜µå°ºå¯¸
 		 *
-		 * @return ±ß³¤£¨size ¡Á size£©
+		 * @return è¾¹é•¿ï¼ˆsize Ã— sizeï¼‰
 		 */
 		[[nodiscard]] int size() const noexcept { return m_size; }
 
-		// ================= value ·ÃÎÊ =================
+		// ================= value è®¿é—® =================
 
 		/**
-		 * @brief »ñÈ¡Ö¸¶¨×ø±êµÄÄ£¿éÖµ
+		 * @brief è·å–æŒ‡å®šåæ ‡çš„æ¨¡å—å€¼
 		 *
-		 * @param x ÁĞË÷Òı£¨0-based£©
-		 * @param y ĞĞË÷Òı£¨0-based£©
+		 * @param x åˆ—ç´¢å¼•ï¼ˆ0-basedï¼‰
+		 * @param y è¡Œç´¢å¼•ï¼ˆ0-basedï¼‰
 		 * @return  0 = white, 1 = black
 		 */
 		uint8_t get(int x, int y) const noexcept;
 
 		/**
-		 * @brief ÉèÖÃÖ¸¶¨×ø±êµÄÄ£¿éÖµ
+		 * @brief è®¾ç½®æŒ‡å®šåæ ‡çš„æ¨¡å—å€¼
 		 *
-		 * ×¢Òâ£º
-		 *   - ²»»á×Ô¶¯ĞŞ¸Ä role
-		 *   - Function Pattern »æÖÆÊ±ĞèÏÔÊ½ setRole
+		 * æ³¨æ„ï¼š
+		 *   - ä¸ä¼šè‡ªåŠ¨ä¿®æ”¹ role
+		 *   - Function Pattern ç»˜åˆ¶æ—¶éœ€æ˜¾å¼ setRole
 		 *
-		 * @param x     ÁĞË÷Òı
-		 * @param y     ĞĞË÷Òı
+		 * @param x     åˆ—ç´¢å¼•
+		 * @param y     è¡Œç´¢å¼•
 		 * @param value 0 = white, 1 = black
 		 */
 		void set(int x, int y, uint8_t value) noexcept;
 
-		// ================= role ·ÃÎÊ =================
+		// ================= role è®¿é—® =================
 
 		/**
-		 * @brief »ñÈ¡Ö¸¶¨×ø±êµÄÄ£¿é½ÇÉ«
+		 * @brief è·å–æŒ‡å®šåæ ‡çš„æ¨¡å—è§’è‰²
 		 *
-		 * @param x ÁĞË÷Òı
-		 * @param y ĞĞË÷Òı
+		 * @param x åˆ—ç´¢å¼•
+		 * @param y è¡Œç´¢å¼•
 		 * @return  ModuleRole
 		 */
 		ModuleRole role(int x, int y) const noexcept;
 
 		/**
-		 * @brief ÉèÖÃÖ¸¶¨×ø±êµÄÄ£¿é½ÇÉ«
+		 * @brief è®¾ç½®æŒ‡å®šåæ ‡çš„æ¨¡å—è§’è‰²
 		 *
-		 * µäĞÍÊ¹ÓÃ³¡¾°£º
-		 *   - »æÖÆ Finder / Timing / Alignment
-		 *   - Ô¤Áô Format Information ÇøÓò
+		 * å…¸å‹ä½¿ç”¨åœºæ™¯ï¼š
+		 *   - ç»˜åˆ¶ Finder / Timing / Alignment
+		 *   - é¢„ç•™ Format Information åŒºåŸŸ
 		 *
-		 * @param x    ÁĞË÷Òı
-		 * @param y    ĞĞË÷Òı
-		 * @param role Ä£¿é½ÇÉ«
+		 * @param x    åˆ—ç´¢å¼•
+		 * @param y    è¡Œç´¢å¼•
+		 * @param role æ¨¡å—è§’è‰²
 		 */
 		void setRole(int x, int y, ModuleRole role) noexcept;
 
-		// ================= ×éºÏÅĞ¶Ï =================
+		// ================= ç»„åˆåˆ¤æ–­ =================
 
 		/**
-		 * @brief ÅĞ¶ÏÄ£¿éÊÇ·ñÎªÊı¾İÄ£¿é
+		 * @brief åˆ¤æ–­æ¨¡å—æ˜¯å¦ä¸ºæ•°æ®æ¨¡å—
 		 *
 		 * @return true  : Data
 		 * @return false : Function
@@ -125,98 +125,98 @@ namespace qr {
 		bool isData(int x, int y) const noexcept;
 
 		/**
-		 * @brief ÅĞ¶ÏÄ£¿éÊÇ·ñÎª¹¦ÄÜÄ£¿é
+		 * @brief åˆ¤æ–­æ¨¡å—æ˜¯å¦ä¸ºåŠŸèƒ½æ¨¡å—
 		 *
 		 * @return true  : Function
 		 * @return false : Data
 		 */
 		bool isFunction(int x, int y) const noexcept;
 
-		// ================= Ô­Ê¼·ÃÎÊ =================
+		// ================= åŸå§‹è®¿é—® =================
 
 		/**
-		 * @brief Ö±½Ó·ÃÎÊÄ£¿éÖµÊı×é£¨Ö»¶Á£©
+		 * @brief ç›´æ¥è®¿é—®æ¨¡å—å€¼æ•°ç»„ï¼ˆåªè¯»ï¼‰
 		 *
-		 * Ö÷ÒªÓÃÓÚ£º
-		 *   - Renderer£¨OpenCV / GUI£©
+		 * ä¸»è¦ç”¨äºï¼š
+		 *   - Rendererï¼ˆOpenCV / GUIï¼‰
 		 *   - Debug Dump
 		 */
 		const std::vector<uint8_t>& values() const noexcept { return m_values; }
 
 		/**
-		 * @brief Ö±½Ó·ÃÎÊÄ£¿é½ÇÉ«Êı×é£¨Ö»¶Á£©
+		 * @brief ç›´æ¥è®¿é—®æ¨¡å—è§’è‰²æ•°ç»„ï¼ˆåªè¯»ï¼‰
 		 *
-		 * ¿ÉÓÃÓÚµ÷ÊÔ Function / Data ·Ö²¼
+		 * å¯ç”¨äºè°ƒè¯• Function / Data åˆ†å¸ƒ
 		 */
 		const std::vector<uint8_t>& roles() const noexcept { return m_roles; }
 
-		// ================= µ÷ÊÔ / ³õÊ¼»¯ =================
+		// ================= è°ƒè¯• / åˆå§‹åŒ– =================
 
 		/**
-		 * @brief Çå¿Õ¾ØÕó
+		 * @brief æ¸…ç©ºçŸ©é˜µ
 		 *
-		 * ĞĞÎª£º
-		 *   - ËùÓĞ value ÉèÎªÖ¸¶¨Öµ£¨Ä¬ÈÏ°×£©
-		 *   - ËùÓĞ role  ÖØÖÃÎª Data
+		 * è¡Œä¸ºï¼š
+		 *   - æ‰€æœ‰ value è®¾ä¸ºæŒ‡å®šå€¼ï¼ˆé»˜è®¤ç™½ï¼‰
+		 *   - æ‰€æœ‰ role  é‡ç½®ä¸º Data
 		 *
-		 * Í¨³£ÓÃÓÚ£º
-		 *   - encode ¿ªÊ¼Ç°
-		 *   - ²âÊÔ / µ÷ÊÔ
+		 * é€šå¸¸ç”¨äºï¼š
+		 *   - encode å¼€å§‹å‰
+		 *   - æµ‹è¯• / è°ƒè¯•
 		 */
 		void clear(uint8_t value = 0) noexcept;
 
-		// ================= Function Pattern »æÖÆ =================
+		// ================= Function Pattern ç»˜åˆ¶ =================
 
 		/**
-		 * @brief »æÖÆ Finder Pattern£¨7¡Á7£©
+		 * @brief ç»˜åˆ¶ Finder Patternï¼ˆ7Ã—7ï¼‰
 		 *
-		 * ×¢Òâ£º
-		 *   - Ö»»æÖÆ Finder ±¾Ìå
-		 *   - ²»°üº¬ Separator
+		 * æ³¨æ„ï¼š
+		 *   - åªç»˜åˆ¶ Finder æœ¬ä½“
+		 *   - ä¸åŒ…å« Separator
 		 *
-		 * @param originX ×óÉÏ½Ç x
-		 * @param originY ×óÉÏ½Ç y
+		 * @param originX å·¦ä¸Šè§’ x
+		 * @param originY å·¦ä¸Šè§’ y
 		 */
 		void drawFinder(int originX, int originY);
 
 		/**
-		 * @brief »æÖÆ Finder Separator£¨1 Ä£¿é¿í°×±ß£©
+		 * @brief ç»˜åˆ¶ Finder Separatorï¼ˆ1 æ¨¡å—å®½ç™½è¾¹ï¼‰
 		 *
-		 * »á×Ô¶¯´¦ÀíÔ½½çÇé¿ö¡£
+		 * ä¼šè‡ªåŠ¨å¤„ç†è¶Šç•Œæƒ…å†µã€‚
 		 *
-		 * @param ox Finder ×óÉÏ½Ç x
-		 * @param oy Finder ×óÉÏ½Ç y
+		 * @param ox Finder å·¦ä¸Šè§’ x
+		 * @param oy Finder å·¦ä¸Šè§’ y
 		 */
 		void drawSeparator(int ox, int oy);
 
 		/**
-		 * @brief »æÖÆ Timing Patterns
+		 * @brief ç»˜åˆ¶ Timing Patterns
 		 *
-		 * °üÀ¨£º
-		 *   - Ë®Æ½ timing£¨y = 6£©
-		 *   - ´¹Ö± timing£¨x = 6£©
+		 * åŒ…æ‹¬ï¼š
+		 *   - æ°´å¹³ timingï¼ˆy = 6ï¼‰
+		 *   - å‚ç›´ timingï¼ˆx = 6ï¼‰
 		 *
-		 * ×Ô¶¯±ÜÈÃÒÑ±ê¼ÇÎª Function µÄÄ£¿é
+		 * è‡ªåŠ¨é¿è®©å·²æ ‡è®°ä¸º Function çš„æ¨¡å—
 		 */
 		void drawTimingPatterns();
 
 		/**
-		 * @brief »æÖÆ Alignment Pattern£¨5¡Á5£©
+		 * @brief ç»˜åˆ¶ Alignment Patternï¼ˆ5Ã—5ï¼‰
 		 *
-		 * ×¢Òâ£º
-		 *   - ±ØĞë±Ü¿ª Finder / Timing
-		 *   - Í¨³£ÓÉ QRVersion Ìá¹©ÖĞĞÄ×ø±ê
+		 * æ³¨æ„ï¼š
+		 *   - å¿…é¡»é¿å¼€ Finder / Timing
+		 *   - é€šå¸¸ç”± QRVersion æä¾›ä¸­å¿ƒåæ ‡
 		 *
-		 * @param cx ÖĞĞÄ x
-		 * @param cy ÖĞĞÄ y
+		 * @param cx ä¸­å¿ƒ x
+		 * @param cy ä¸­å¿ƒ y
 		 */
 		void drawAlignment(int cx, int cy);
 
 	private:
 		/**
-		 * @brief ½«¶şÎ¬×ø±êÓ³ÉäÎªÒ»Î¬Ë÷Òı
+		 * @brief å°†äºŒç»´åæ ‡æ˜ å°„ä¸ºä¸€ç»´ç´¢å¼•
 		 *
-		 * ´æ´¢²¼¾Ö£º
+		 * å­˜å‚¨å¸ƒå±€ï¼š
 		 *   - Row-major
 		 *   - index = y * size + x
 		 */
@@ -225,22 +225,22 @@ namespace qr {
 		}
 
 	private:
-		int m_size; ///< ¾ØÕó±ß³¤
+		int m_size; ///< çŸ©é˜µè¾¹é•¿
 
 		/**
-		 * @brief Ä£¿éÖµÊı×é
+		 * @brief æ¨¡å—å€¼æ•°ç»„
 		 *
-		 * ´óĞ¡£ºsize * size
-		 * º¬Òå£º
+		 * å¤§å°ï¼šsize * size
+		 * å«ä¹‰ï¼š
 		 *   - 0 = white
 		 *   - 1 = black
 		 */
 		std::vector<uint8_t> m_values;
 
 		/**
-		 * @brief Ä£¿é½ÇÉ«Êı×é
+		 * @brief æ¨¡å—è§’è‰²æ•°ç»„
 		 *
-		 * Óë m_values Ò»Ò»¶ÔÓ¦
+		 * ä¸ m_values ä¸€ä¸€å¯¹åº”
 		 */
 		std::vector<uint8_t> m_roles;
 	};

@@ -1,43 +1,48 @@
-#pragma once
+ï»¿#pragma once
 
 #include <string>
 #include "../core/QRMatrix.h"
 
+// OpenCV headers
+#include <opencv2/core.hpp>
+#include <opencv2/imgproc.hpp>
+#include <opencv2/imgcodecs.hpp>
+
 namespace qr {
 
 	/**
-	 * @brief QRMatrix äÖÈ¾½Ó¿Ú
+	 * @brief QRMatrix æ¸²æŸ“æŽ¥å£
 	 *
-	 * ¸Ã½Ó¿Ú¶¨ÒåÁË½« QRMatrix äÖÈ¾Îª¿ÉÊÓ»¯½á¹ûµÄ¹æ·¶¡£
-	 * ¿ÉÊµÏÖ²»Í¬äÖÈ¾·½Ê½£¬ÀýÈç£º
-	 *  - Êä³öÍ¼Æ¬ÎÄ¼þ£¨PNG / BMP / JPEG£©
-	 *  - ¿ØÖÆÌ¨ ASCII Êä³ö
-	 *  - GUI ¿Ø¼þÏÔÊ¾
+	 * è¯¥æŽ¥å£å®šä¹‰äº†å°† QRMatrix æ¸²æŸ“ä¸ºå¯è§†åŒ–ç»“æžœçš„è§„èŒƒã€‚
+	 * å¯å®žçŽ°ä¸åŒæ¸²æŸ“æ–¹å¼ï¼Œä¾‹å¦‚ï¼š
+	 *  - è¾“å‡ºå›¾ç‰‡æ–‡ä»¶ï¼ˆPNG / BMP / JPEGï¼‰
+	 *  - æŽ§åˆ¶å° ASCII è¾“å‡º
+	 *  - GUI æŽ§ä»¶æ˜¾ç¤º
 	 *
-	 * ×¢Òâ£º
-	 *  - ÊµÏÖÀàÐè×ÔÐÐ´¦Àí¾ØÕó´óÐ¡¡¢±ß¾àºÍÏñËØËõ·Å
-	 *  - matrix ÖÐµÄ 0/1 »ò ModuleRole::Data / Function ÒÑ¾­Çø·ÖÑÕÉ«ºÍ¹¦ÄÜÇø
+	 * æ³¨æ„ï¼š
+	 *  - å®žçŽ°ç±»éœ€è‡ªè¡Œå¤„ç†çŸ©é˜µå¤§å°ã€è¾¹è·å’Œåƒç´ ç¼©æ”¾
+	 *  - matrix ä¸­çš„ 0/1 æˆ– ModuleRole::Data / Function å·²ç»åŒºåˆ†é¢œè‰²å’ŒåŠŸèƒ½åŒº
 	 */
 	class IRenderer {
 	public:
 		virtual ~IRenderer() = default;
 
 		/**
-		 * @brief äÖÈ¾ QRMatrix µ½ÎÄ¼þ
+		 * @brief æ¸²æŸ“ QRMatrix åˆ°æ–‡ä»¶
 		 *
-		 * ½«¸ø¶¨µÄ QRMatrix äÖÈ¾³ÉÍ¼ÏñÎÄ¼þ¡£
+		 * å°†ç»™å®šçš„ QRMatrix æ¸²æŸ“æˆå›¾åƒæ–‡ä»¶ã€‚
 		 *
-		 * @param matrix ´ýäÖÈ¾µÄ QRMatrix
-		 * @param filename Êä³öÎÄ¼þÂ·¾¶£¬ÀýÈç "qrcode.png"
-		 * @param moduleSize Ã¿¸öÄ£¿é£¨ºÚ/°×·½¿é£©µÄÏñËØ´óÐ¡£¬Ä¬ÈÏ 10
-		 * @param quietZoneModules ¶þÎ¬ÂëÖÜÎ§µÄ¿Õ°×±ß¾à£¨Ä£¿éÊý£©£¬Ä¬ÈÏ 4
-		 * @return true äÖÈ¾³É¹¦
-		 * @return false äÖÈ¾Ê§°Ü
+		 * @param matrix å¾…æ¸²æŸ“çš„ QRMatrix
+		 * @param filename è¾“å‡ºæ–‡ä»¶è·¯å¾„ï¼Œä¾‹å¦‚ "qrcode.png"
+		 * @param moduleSize æ¯ä¸ªæ¨¡å—ï¼ˆé»‘/ç™½æ–¹å—ï¼‰çš„åƒç´ å¤§å°ï¼Œé»˜è®¤ 10
+		 * @param quietZoneModules äºŒç»´ç å‘¨å›´çš„ç©ºç™½è¾¹è·ï¼ˆæ¨¡å—æ•°ï¼‰ï¼Œé»˜è®¤ 4
+		 * @return true æ¸²æŸ“æˆåŠŸ
+		 * @return false æ¸²æŸ“å¤±è´¥
 		 *
-		 * Ê¾Àý£º
+		 * ç¤ºä¾‹ï¼š
 		 *  renderer->render(matrix, "qrcode.png", 8, 4);
 		 */
-		virtual bool render(
+		virtual cv::Mat render(
 			const QRMatrix& matrix,
 			const std::string& filename,
 			int moduleSize = 10,
