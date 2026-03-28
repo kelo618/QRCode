@@ -1,3 +1,16 @@
+ï»¿/**
+ * @file QRVersion.cpp
+ * @author kelo
+ * @date 2026-03-28
+ * @brief Legacy source kept for historical reference and comparison.
+ *
+ * ä¸­æ–‡è¯´æ˜:
+ * - è¯¥æ–‡ä»¶å±äº legacy æ•™å­¦é“¾è·¯ï¼Œä»…ç”¨äºå†å²è¿½è¸ªä¸å®ç°å¯¹ç…§ã€‚
+ *
+ * English:
+ * - This file belongs to the legacy learning path and is kept only for
+ *   historical tracking and implementation comparison.
+ */
 #include "QRVersion.h"
 #include <stdexcept>
 
@@ -6,14 +19,14 @@ namespace qr {
 	/*
 	 * Alignment Pattern Center Positions
 	 *
-	 * Ã¿Ò»ĞĞ¶ÔÓ¦Ò»¸ö QR °æ±¾£¨v1 ~ v40£©
-	 * Ã¿Ò»ĞĞ¸ø³ö¸Ã°æ±¾ËùÓĞ alignment pattern µÄ¡°ÖĞĞÄ×ø±ê¡±
+	 * æ¯ä¸€è¡Œå¯¹åº”ä¸€ä¸ª QR ç‰ˆæœ¬ï¼ˆv1 ~ v40ï¼‰
+	 * æ¯ä¸€è¡Œç»™å‡ºè¯¥ç‰ˆæœ¬æ‰€æœ‰ alignment pattern çš„â€œä¸­å¿ƒåæ ‡â€
 	 *
-	 * ËµÃ÷£º
-	 *  - v1 Ã»ÓĞ alignment pattern
-	 *  - ×ø±êÖµ¾ùÎªÄ£¿é×ø±ê£¨0-based£©
-	 *  - Êµ¼Ê»æÖÆÊ±£¬ĞèÒª¶ÔÕâĞ©ÖĞĞÄ×öÁ½Á½×éºÏ (cx, cy)
-	 *  - µ«ÒªÌø¹ıÓë Finder Pattern ÖØµşµÄÎ»ÖÃ£¨Í¨³£ÓÉ QRMatrix::isFunction ´¦Àí£©
+	 * è¯´æ˜ï¼š
+	 *  - v1 æ²¡æœ‰ alignment pattern
+	 *  - åæ ‡å€¼å‡ä¸ºæ¨¡å—åæ ‡ï¼ˆ0-basedï¼‰
+	 *  - å®é™…ç»˜åˆ¶æ—¶ï¼Œéœ€è¦å¯¹è¿™äº›ä¸­å¿ƒåšä¸¤ä¸¤ç»„åˆ (cx, cy)
+	 *  - ä½†è¦è·³è¿‡ä¸ Finder Pattern é‡å çš„ä½ç½®ï¼ˆé€šå¸¸ç”± QRMatrix::isFunction å¤„ç†ï¼‰
 	 */
 	static const int ALIGNMENT[40][7] = {
 		{0},                        // v1
@@ -59,17 +72,17 @@ namespace qr {
 	};
 
 	/*
-	 * QR Version / EC Level ĞÅÏ¢±í
+	 * QR Version / EC Level ä¿¡æ¯è¡¨
 	 *
-	 * ×Ö¶Îº¬Òå£¨ÓëÄãµÄ VersionInfo Ò»Ò»¶ÔÓ¦£©£º
-	 *  - totalDataCodewords : ¸Ã°æ±¾ + ¾À´í¼¶±ğÏÂ£¬Êı¾İÂë×Ö×ÜÊı
-	 *  - ecCodewordsPerBlock: Ã¿¸ö block ÖĞµÄ¾À´íÂë×ÖÊıÁ¿
-	 *  - numBlocks          : block ÊıÁ¿
+	 * å­—æ®µå«ä¹‰ï¼ˆä¸ä½ çš„ VersionInfo ä¸€ä¸€å¯¹åº”ï¼‰ï¼š
+	 *  - totalDataCodewords : è¯¥ç‰ˆæœ¬ + çº é”™çº§åˆ«ä¸‹ï¼Œæ•°æ®ç å­—æ€»æ•°
+	 *  - ecCodewordsPerBlock: æ¯ä¸ª block ä¸­çš„çº é”™ç å­—æ•°é‡
+	 *  - numBlocks          : block æ•°é‡
 	 *
-	 * ×¢Òâ£º
-	 *  - ÕâÀïÖ»´æ¡°Êı¾İÂë×Ö + RS ²ÎÊı¡±£¬
-	 *    block 1 / block 2 ²»µÈ³¤µÄÇé¿ö£¬ÄãºóĞøÔÚ Encoder ²ã´¦Àí
-	 *  - ±íÄÚÈİÑÏ¸ñÀ´×Ô QR Code ±ê×¼
+	 * æ³¨æ„ï¼š
+	 *  - è¿™é‡Œåªå­˜â€œæ•°æ®ç å­— + RS å‚æ•°â€ï¼Œ
+	 *    block 1 / block 2 ä¸ç­‰é•¿çš„æƒ…å†µï¼Œä½ åç»­åœ¨ Encoder å±‚å¤„ç†
+	 *  - è¡¨å†…å®¹ä¸¥æ ¼æ¥è‡ª QR Code æ ‡å‡†
 	 */
 	const QRVersion::VersionInfo QRVersion::VERSION_TABLE[40][4] = {
 		// L                 M                 Q                 H
@@ -115,48 +128,50 @@ namespace qr {
 		{{2956,30,25}, {2334,28,49}, {1666,30,49}, {1276,30,49}}  // v40
 	};
 
-	QRVersion::QRVersion(int version) : m_version(version)
+	QRVersion::QRVersion(int version) : version_(version)
 	{
 		if (version < 1 || version > 40)
 			throw std::runtime_error("QRVersion: version must be 1~40");
 
-		// v1 Ã»ÓĞ alignment pattern
+		// v1 æ²¡æœ‰ alignment pattern
 		if (version == 1) {
-			m_alignmentCenters.clear();
+			alignmentCenters_.clear();
 			return;
 		}
 
-		// ´Ó ALIGNMENT ±íÖĞÌáÈ¡µ±Ç°°æ±¾µÄÖĞĞÄ×ø±ê
+		// ä» ALIGNMENT è¡¨ä¸­æå–å½“å‰ç‰ˆæœ¬çš„ä¸­å¿ƒåæ ‡
 		const int* row = ALIGNMENT[version - 1];
 		int count = 0;
 		while (row[count] != 0) ++count;
 
-		m_alignmentCenters.assign(row, row + count);
+		alignmentCenters_.assign(row, row + count);
 	}
 
 	/*
-	 * QR Ä£¿é³ß´ç£º
+	 * QR æ¨¡å—å°ºå¯¸ï¼š
 	 * v1 = 21
-	 * Ã¿ÉıÒ»¸ö°æ±¾£¬±ß³¤ +4
+	 * æ¯å‡ä¸€ä¸ªç‰ˆæœ¬ï¼Œè¾¹é•¿ +4
 	 */
 	int QRVersion::size() const noexcept
 	{
-		return 21 + 4 * (m_version - 1);
+		return 21 + 4 * (version_ - 1);
 	}
 
 	int QRVersion::totalDataCodewords(ECLevel level) const noexcept
 	{
-		return VERSION_TABLE[m_version - 1][static_cast<int>(level)].totalDataCodewords;
+		return VERSION_TABLE[version_ - 1][static_cast<int>(level)].totalDataCodewords;
 	}
 
 	int QRVersion::ecCodewordsPerBlock(ECLevel level) const noexcept
 	{
-		return VERSION_TABLE[m_version - 1][static_cast<int>(level)].ecCodewordsPerBlock;
+		return VERSION_TABLE[version_ - 1][static_cast<int>(level)].ecCodewordsPerBlock;
 	}
 
 	int QRVersion::numBlocks(ECLevel level) const noexcept
 	{
-		return VERSION_TABLE[m_version - 1][static_cast<int>(level)].numBlocks;
+		return VERSION_TABLE[version_ - 1][static_cast<int>(level)].numBlocks;
 	}
 
 }
+
+

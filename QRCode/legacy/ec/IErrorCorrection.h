@@ -1,4 +1,17 @@
-﻿#pragma once
+﻿/**
+ * @file IErrorCorrection.h
+ * @author kelo
+ * @date 2026-03-28
+ * @brief Legacy source kept for historical reference and comparison.
+ *
+ * 中文说明:
+ * - 该文件属于 legacy 教学链路，仅用于历史追踪与实现对照。
+ *
+ * English:
+ * - This file belongs to the legacy learning path and is kept only for
+ *   historical tracking and implementation comparison.
+ */
+#pragma once
 #include <vector>
 #include <cstdint>
 
@@ -65,3 +78,4 @@ namespace qr {
 	};
 
 } // namespace qr
+

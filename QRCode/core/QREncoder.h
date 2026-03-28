@@ -1,158 +1,189 @@
-﻿#pragma once
+/**
+ * @file QREncoder.h
+ * @author kelo
+ * @date 2026-03-28
+ * @brief Public QR encoder interfaces and result models.
+ *
+ * - 定义二维码编码器的公共接口、错误码、选项与结果对象。
+ * - 面向库使用者、DLL 封装层与上层 UI 调用。
+ *
+ * - Defines the public QR encoder API, error codes, option models, and result objects.
+ * - Intended for library consumers, DLL wrappers, and upper-layer UI integration.
+ */
+
+#pragma once
+
+#include <cstdint>
+#include <optional>
 #include <string>
+#include <vector>
 
-#include "../core/QRMatrix.h"
-#include "../core/QRVersion.h"
-#include "../mask/MaskSet.h"
-#include "../core/FormatInfo.h"
-#include "../core/QRDataPath.h"
-#include "../core/QRBitBuffer.h"
-#include "../core/QRFunctionPatterns.h"
-#include "../ec/ReedSolomon.h"
-#include "../mask/Penalty.h"
-
+#include "ECLevel.h"
+#include "QRMatrix.h"
 
 namespace qr {
 
 	/**
-	 * @brief QR Code 编码器（高层调度类）
-	 *
-	 * QREncoder 是整个二维码生成流程的“总控”：
-	 *   - 决定使用哪个版本
-	 *   - 调用各子模块完成数据编码、纠错、填充、mask、format 信息
-	 *   - 对外只暴露 encode 接口，隐藏所有实现细节
-	 *
-	 * 设计原则：
-	 *   - 不直接操作像素渲染
-	 *   - 不包含 UI / OpenCV 等逻辑
-	 *   - 只负责「协议层」二维码矩阵的构建
-	 *
-	 * 最终产物：
-	 *   - 返回一个已经完成：
-	 *       * Function Pattern
-	 *       * Data + EC 填充
-	 *       * Mask 应用
-	 *       * Format Information 写入
-	 *     的 QRMatrix
+	 * @brief 编码错误码 / QR encoding error code.
+	 */
+	enum class QRErrorCode : uint8_t {
+		Ok = 0,           ///< 编码成功。 Encoding completed successfully.
+		InvalidArgument,  ///< 参数非法。 One or more arguments are invalid.
+		InvalidUtf8,      ///< 输入不是合法 UTF-8。 The input is not valid UTF-8.
+		InvalidUtf16,     ///< 输入不是合法 UTF-16。 The input is not valid UTF-16.
+		DataTooLong,      ///< 数据超过当前版本范围容量。 Payload exceeds the selected version range.
+		InternalError     ///< 内部实现异常。 Unexpected internal failure.
+	};
+
+	/**
+	 * @brief 编码选项 / Encoding options.
+	 */
+	struct QREncodeOptions {
+		int minVersion = 1; ///< 最小版本。 Minimum allowed QR version.
+		int maxVersion = 40; ///< 最大版本。 Maximum allowed QR version.
+		int mask = -1; ///< 指定掩码，`-1` 表示自动选择。 Fixed mask, `-1` means auto-select.
+		bool boostEcl = true; ///< 若容量允许则提升纠错等级。 Upgrade ECC when capacity allows.
+		bool validateUtf8 = true; ///< 文本输入前执行 UTF-8 校验。 Validate UTF-8 before encoding text.
+		bool autoUtf8Eci = true; ///< 检测到非 ASCII 时自动写入 UTF-8 ECI。 Auto-write UTF-8 ECI when non-ASCII is detected.
+		bool forceUtf8Eci = false; ///< 强制写入 UTF-8 ECI。 Always emit UTF-8 ECI.
+		bool enableAutoSegments = true; ///< 启用 Numeric/Alphanumeric/Byte 自动分段。 Enable Numeric/Alphanumeric/Byte auto segmentation.
+	};
+
+	/**
+	 * @brief 编码元数据 / Encoding metadata.
+	 */
+	struct QREncodeMetadata {
+		int version = 0; ///< 最终使用的二维码版本。 Final QR version.
+		int mask = -1; ///< 最终使用的掩码编号。 Final mask identifier.
+		ECLevel effectiveEcLevel = ECLevel::M; ///< 最终实际纠错等级。 Effective ECC level after optional boosting.
+		bool usedUtf8Eci = false; ///< 是否写入 UTF-8 ECI。 Whether UTF-8 ECI was emitted.
+		int segmentCount = 0; ///< 最终段数量。 Number of final segments in the payload stream.
+	};
+
+	/**
+	 * @brief 编码结果 / Encoding result object.
+	 */
+	struct QREncodeResult {
+		QRErrorCode code = QRErrorCode::Ok; ///< 返回码。 Result code.
+		std::string message; ///< 诊断信息。 Diagnostic message.
+		QREncodeMetadata metadata; ///< 编码元数据。 Metadata describing the final encoding.
+		std::optional<QRMatrix> matrix; ///< 成功时返回二维码矩阵。 Encoded QR matrix when successful.
+
+		/**
+		 * @brief 判断结果是否成功 / Check whether encoding succeeded.
+		 */
+		[[nodiscard]] bool ok() const noexcept {
+			return code == QRErrorCode::Ok && matrix.has_value();
+		}
+	};
+
+	/**
+	 * @brief 文本批量输入项 / Text batch input item.
+	 */
+	struct QRTextBatchItem {
+		std::string textUtf8; ///< UTF-8 文本。 UTF-8 text payload.
+		std::string text; ///< 兼容旧接口的别名字段。 Backward-compatible alias field.
+		ECLevel ecLevel = ECLevel::M; ///< 目标纠错等级。 Requested ECC level.
+		QREncodeOptions options{}; ///< 单项编码选项。 Per-item encoding options.
+	};
+
+	/**
+	 * @brief 二进制批量输入项 / Binary batch input item.
+	 */
+	struct QRBinaryBatchItem {
+		std::vector<uint8_t> data; ///< 原始二进制数据。 Raw binary payload.
+		ECLevel ecLevel = ECLevel::M; ///< 目标纠错等级。 Requested ECC level.
+		QREncodeOptions options{}; ///< 单项编码选项。 Per-item encoding options.
+	};
+
+	/**
+	 * @brief 二维码编码器 / QR code encoder.
 	 */
 	class QREncoder {
 	public:
-		/**
-		 * @brief 默认构造函数
-		 *
-		 * 当前 QREncoder 不持有版本、数据等状态，
-		 * 仅作为流程调度器使用，因此：
-		 *   - 使用默认构造函数即可
-		 *   - 可安全复用同一个实例多次调用 encode
-		 */
 		QREncoder() = default;
 
 		/**
-		 * @brief 编码字符串为 QR Code 矩阵（主入口）
-		 *
-		 * 完整执行以下流程：
-		 *   1. 选择 QRVersion
-		 *   2. 创建 QRMatrix 并清空
-		 *   3. 绘制所有 Function Patterns
-		 *      - Finder + Separator
-		 *      - Timing Pattern
-		 *      - Alignment Pattern
-		 *      - Format 信息占位
-		 *   4. 将输入字符串按 Byte 模式编码为 bit 流
-		 *   5. 进行 Reed-Solomon 纠错编码
-		 *   6. 生成 Data Path 并填充 Data + EC bits
-		 *   7. 尝试 8 种 Mask，计算 Penalty，选择最优 Mask
-		 *   8. 应用最佳 Mask
-		 *   9. 写入 Format Information（ECLevel + MaskId）
-		 *
-		 * @param text    输入字符串（Byte 模式）
-		 * @param ecLevel 纠错级别（L / M / Q / H）
-		 * @return        完整编码后的 QRMatrix
+		 * @brief 获取默认文本编码选项 / Get the recommended default text options.
 		 */
+		static QREncodeOptions defaultTextOptions() noexcept;
 
-		QRMatrix encode(
+		/**
+		 * @brief 获取默认文本纠错等级 / Get the recommended default ECC level for text.
+		 */
+		static ECLevel defaultTextEcLevel() noexcept;
+
+		/**
+		 * @brief 极简文本入口 / Minimal text entry point.
+		 *
+		 * 中文:
+		 * - 只需要传入 UTF-8 文本。
+		 * - 其余版本、掩码、ECI、自动分段等策略由库使用默认配置。
+		 *
+
+		 * - Only requires a UTF-8 text payload.
+		 * - Version selection, masking, ECI, and segmentation follow library defaults.
+		 */
+		QREncodeResult encodeTextUtf8Simple(const std::string& textUtf8) const noexcept;
+
+		/**
+		 * @brief 极简文本入口别名 / Minimal text alias.
+		 */
+		QREncodeResult encodeTextSimple(const std::string& text) const noexcept {
+			return encodeTextUtf8Simple(text);
+		}
+
+		/**
+		 * @brief 编码 UTF-8 文本 / Encode UTF-8 text with explicit options.
+		 */
+		QREncodeResult encodeTextUtf8(
+			const std::string& textUtf8,
+			ECLevel ecLevel,
+			const QREncodeOptions& options = {}
+		) const noexcept;
+
+		/**
+		 * @brief 编码文本别名 / Alias for text encoding.
+		 */
+		QREncodeResult encodeText(
 			const std::string& text,
-			ECLevel ecLevel
-		);
-
-		/*
-		 * @brief 直接输入字节流进行编码（预留接口）
-		 *
-		 * 设计说明：
-		 *   - 未来可支持 Structured Append / ECI / Binary 模式
-		 *   - 当前阶段暂不启用
-		 */
-		 // QRMatrix encode(const std::vector<uint8_t>& data);
-
-	private:
-		// ================= 内部子步骤 =================
+			ECLevel ecLevel,
+			const QREncodeOptions& options = {}
+		) const noexcept {
+			return encodeTextUtf8(text, ecLevel, options);
+		}
 
 		/**
-		 * @brief 将输入字符串编码为数据 bit 流（含 RS 纠错）
-		 *
-		 * 功能说明：
-		 *   - 使用 Byte 模式：
-		 *       * Mode Indicator (0100)
-		 *       * Character Count Indicator
-		 *       * Data bytes
-		 *   - 根据 QRVersion + ECLevel：
-		 *       * 计算最大数据容量
-		 *       * 添加 Terminator
-		 *       * Pad 到字节边界
-		 *       * 填充 0xEC / 0x11
-		 *   - 调用 ReedSolomon 生成 EC Codewords
-		 *   - 按规范顺序合并 Data + EC
-		 *
-		 * 注意：
-		 *   - 此函数只负责 bit 流构造
-		 *   - 不关心矩阵坐标、不应用 mask
-		 *
-		 * @param text    输入字符串
-		 * @param version 当前 QRVersion
-		 * @param ecLevel 纠错级别
-		 * @return        完整的数据 bit 流（Data + EC）
+		 * @brief 编码二进制数据 / Encode a binary payload.
 		 */
-		QRBitBuffer encodeDataBits(
-			const std::string& text,
-			const QRVersion& version,
-			ECLevel ecLevel
-		);
+		QREncodeResult encodeBinary(
+			const std::vector<uint8_t>& data,
+			ECLevel ecLevel,
+			const QREncodeOptions& options = {}
+		) const noexcept;
 
 		/**
-		 * @brief 选择 Penalty 最小的 Mask
-		 *
-		 * 算法流程：
-		 *   - 以 base 矩阵（仅 Function Pattern）为基础
-		 *   - 对 8 种 Mask：
-		 *       1. 拷贝 base
-		 *       2. 填充数据 bits
-		 *       3. 应用 Mask
-		 *       4. 计算 Penalty
-		 *   - 返回 penalty 最小的 maskId
-		 *
-		 * 注意：
-		 *   - 不写 Format Information（否则会影响 penalty）
-		 *   - base 必须不包含任何 Data bit
-		 *
-		 * @param base 已绘制 Function Pattern 的基础矩阵
-		 * @param bits 完整数据 bit 流
-		 * @return     最优 maskId（0 ~ 7）
+		 * @brief 批量编码 UTF-8 文本 / Batch encode UTF-8 text items.
 		 */
-		int selectBestMask(
-			const QRMatrix& base,
-			const QRBitBuffer& bits
-		);
+		std::vector<QREncodeResult> encodeTextUtf8Batch(
+			const std::vector<QRTextBatchItem>& items
+		) const noexcept;
 
-	private:
 		/**
-		 * @brief Mask 集合对象
-		 *
-		 * 说明：
-		 *   - 负责管理 8 种 Mask Pattern
-		 *   - apply(maskId, matrix) 为非静态成员函数
-		 *   - QREncoder 持有一个实例即可
+		 * @brief 批量文本别名 / Alias for text batch encoding.
 		 */
-		MaskSet maskSet;
+		std::vector<QREncodeResult> encodeTextBatch(
+			const std::vector<QRTextBatchItem>& items
+		) const noexcept {
+			return encodeTextUtf8Batch(items);
+		}
+
+		/**
+		 * @brief 批量编码二进制数据 / Batch encode binary items.
+		 */
+		std::vector<QREncodeResult> encodeBinaryBatch(
+			const std::vector<QRBinaryBatchItem>& items
+		) const noexcept;
 	};
 
 } // namespace qr

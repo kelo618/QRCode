@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -53,10 +53,8 @@
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
-  <ImportGroup Label="ExtensionSettings">
-  </ImportGroup>
-  <ImportGroup Label="Shared">
-  </ImportGroup>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
@@ -70,6 +68,7 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
+
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
@@ -83,6 +82,7 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
+
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
@@ -98,6 +98,7 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
+
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
@@ -114,6 +115,7 @@
       <AdditionalLibraryDirectories>D:\tool\OpenCV\build\x64\vc16\lib</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
+
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
@@ -132,37 +134,26 @@
       <AdditionalLibraryDirectories>D:\tool\OpenCV\build\x64\vc16\lib</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
+
   <ItemGroup>
-    <ClCompile Include="core\FormatInfo.cpp" />
-    <ClCompile Include="core\QRBitBuffer.cpp" />
-    <ClCompile Include="core\QRDataPath.cpp" />
+    <ClCompile Include="api\QRCodeDllApi.cpp" />
     <ClCompile Include="core\QREncoder.cpp" />
-    <ClCompile Include="core\QRFunctionPatterns.cpp" />
     <ClCompile Include="core\QRMatrix.cpp" />
-    <ClCompile Include="core\QRVersion.cpp" />
-    <ClCompile Include="ec\ReedSolomon.cpp" />
     <ClCompile Include="examples\main.cpp" />
-    <ClCompile Include="mask\MaskSet.cpp" />
-    <ClCompile Include="mask\Penalty.cpp" />
     <ClCompile Include="render\OpenCVRenderer.cpp" />
+    <ClCompile Include="render\PortableRenderer.cpp" />
   </ItemGroup>
+
   <ItemGroup>
-    <ClInclude Include="core\FormatInfo.h" />
-    <ClInclude Include="core\QRBitBuffer.h" />
-    <ClInclude Include="core\QRDataPath.h" />
+    <ClInclude Include="api\QRCodeDllApi.h" />
+    <ClInclude Include="core\ECLevel.h" />
     <ClInclude Include="core\QREncoder.h" />
-    <ClInclude Include="core\QRFunctionPatterns.h" />
     <ClInclude Include="core\QRMatrix.h" />
-    <ClInclude Include="core\QRVersion.h" />
-    <ClInclude Include="ec\IErrorCorrection.h" />
-    <ClInclude Include="ec\ReedSolomon.h" />
-    <ClInclude Include="mask\IMask.h" />
-    <ClInclude Include="mask\MaskSet.h" />
-    <ClInclude Include="mask\Penalty.h" />
     <ClInclude Include="render\IRenderer.h" />
     <ClInclude Include="render\OpenCVRenderer.h" />
+    <ClInclude Include="render\PortableRenderer.h" />
   </ItemGroup>
+
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
-  <ImportGroup Label="ExtensionTargets">
-  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets" />
 </Project>

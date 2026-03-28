@@ -5,7 +5,7 @@
 // 每块纠错码字数 ecCodewordsPerBlock；
 // 数据块数 numBlocks（目前版本 2 M 是单块，逻辑简单）。
 // 初始化矩阵并绘制所有功能模块：
-// QRMatrix：内部维护 m_values（0/1）和 m_roles（Data / Function）；
+// QRMatrix：内部维护 values_（0/1）和 roles_（Data / Function）；
 // drawFunctionPatterns(matrix, version)：
 // 三个 Finder + 分隔区；
 // 水平/垂直 Timing；

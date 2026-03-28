@@ -1,4 +1,17 @@
-﻿#pragma once
+﻿/**
+ * @file MaskSet.h
+ * @author kelo
+ * @date 2026-03-28
+ * @brief Legacy source kept for historical reference and comparison.
+ *
+ * 中文说明:
+ * - 该文件属于 legacy 教学链路，仅用于历史追踪与实现对照。
+ *
+ * English:
+ * - This file belongs to the legacy learning path and is kept only for
+ *   historical tracking and implementation comparison.
+ */
+#pragma once
 #include "../core/QRMatrix.h"
 #include "../mask/IMask.h"
 #include <array>
@@ -64,7 +77,9 @@ namespace qr {
 
 	private:
 		// 存储 8 个掩码对象（可通过 IMask 扩展）
-		std::array<std::shared_ptr<IMask>, 8> m_masks;
+		std::array<std::shared_ptr<IMask>, 8> masks_; ///< 中文: 标准 8 种掩码对象。 English: The eight standard mask handlers.
 	};
 
 } // namespace qr
+
+

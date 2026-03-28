@@ -1,68 +1,81 @@
+ï»¿/**
+ * @file FormatInfo.cpp
+ * @author kelo
+ * @date 2026-03-28
+ * @brief Legacy source kept for historical reference and comparison.
+ *
+ * ä¸­æ–‡è¯´æ˜:
+ * - è¯¥æ–‡ä»¶å±äº legacy æ•™å­¦é“¾è·¯ï¼Œä»…ç”¨äºå†å²è¿½è¸ªä¸å®ç°å¯¹ç…§ã€‚
+ *
+ * English:
+ * - This file belongs to the legacy learning path and is kept only for
+ *   historical tracking and implementation comparison.
+ */
 #include "../core/FormatInfo.h"
 
 namespace qr {
 
 	// ------------------------------------------------------------------
-	// QR Code Format Information Ïà¹Ø³£Á¿
+	// QR Code Format Information ç›¸å…³å¸¸é‡
 	// ------------------------------------------------------------------
 
 	/**
-	 * @brief Format Info µÄ BCH Éú³É¶àÏîÊ½£¨È¥µô×î¸ßÎ»£©
+	 * @brief Format Info çš„ BCH ç”Ÿæˆå¤šé¡¹å¼ï¼ˆå»æ‰æœ€é«˜ä½ï¼‰
 	 *
-	 * ±ê×¼¶àÏîÊ½£º
+	 * æ ‡å‡†å¤šé¡¹å¼ï¼š
 	 *   G(x) = x^10 + x^8 + x^5 + x^4 + x^2 + x + 1
 	 *
-	 * ¶ş½øÖÆ±íÊ¾£¨11 Î»£©£º
+	 * äºŒè¿›åˆ¶è¡¨ç¤ºï¼ˆ11 ä½ï¼‰ï¼š
 	 *   10100110111
 	 *
-	 * ÔÚÊµÏÖÖĞ£º
-	 *  - data ÏÈ×óÒÆ 10 Î»
-	 *  - ÓÃ¸Ã¶àÏîÊ½×öÄ£ 2 ³ı·¨
+	 * åœ¨å®ç°ä¸­ï¼š
+	 *  - data å…ˆå·¦ç§» 10 ä½
+	 *  - ç”¨è¯¥å¤šé¡¹å¼åšæ¨¡ 2 é™¤æ³•
 	 */
 	static constexpr uint16_t FORMAT_POLY = 0x537;   // 10100110111
 
 	/**
-	 * @brief Format Info µÄ¹Ì¶¨ÑÚÂë
+	 * @brief Format Info çš„å›ºå®šæ©ç 
 	 *
-	 * QR ±ê×¼ÒªÇó£º
-	 *  - BCH ±àÂëºóµÄ 15 Î»½á¹û
-	 *  - ±ØĞëÔÙÓë¸ÃÑÚÂëÒì»ò
+	 * QR æ ‡å‡†è¦æ±‚ï¼š
+	 *  - BCH ç¼–ç åçš„ 15 ä½ç»“æœ
+	 *  - å¿…é¡»å†ä¸è¯¥æ©ç å¼‚æˆ–
 	 *
-	 * ¶ş½øÖÆ£º
+	 * äºŒè¿›åˆ¶ï¼š
 	 *   101010000010010
 	 */
 	static constexpr uint16_t FORMAT_MASK = 0x5412;
 
 	// ------------------------------------------------------------------
-	// BCH ±àÂë£¨ÓÃÓÚ Format Info£©
+	// BCH ç¼–ç ï¼ˆç”¨äº Format Infoï¼‰
 	// ------------------------------------------------------------------
 
 	/**
-	 * @brief ¶Ô 5 Î» Format Info Êı¾İ×ö BCH(15,5) ±àÂë
+	 * @brief å¯¹ 5 ä½ Format Info æ•°æ®åš BCH(15,5) ç¼–ç 
 	 *
-	 * @param data Ô­Ê¼ 5 Î»Êı¾İ£¨ECLevel + maskId£©
-	 * @return 10 Î» BCH Ğ£ÑéÂë£¨µÍ 10 Î»ÓĞĞ§£©
+	 * @param data åŸå§‹ 5 ä½æ•°æ®ï¼ˆECLevel + maskIdï¼‰
+	 * @return 10 ä½ BCH æ ¡éªŒç ï¼ˆä½ 10 ä½æœ‰æ•ˆï¼‰
 	 *
-	 * ÊµÏÖËµÃ÷£º
-	 *  - ÊäÈë data << 10£¬Ô¤ÁôĞ£ÑéÎ»¿Õ¼ä
-	 *  - ´Ó×î¸ßÎ»£¨bit14£©ÏòÏÂ×öÄ£ 2 ³ı·¨
-	 *  - ×îÖÕ data µÄµÍ 10 Î»¼´ÎªĞ£ÑéÂë
+	 * å®ç°è¯´æ˜ï¼š
+	 *  - è¾“å…¥ data << 10ï¼Œé¢„ç•™æ ¡éªŒä½ç©ºé—´
+	 *  - ä»æœ€é«˜ä½ï¼ˆbit14ï¼‰å‘ä¸‹åšæ¨¡ 2 é™¤æ³•
+	 *  - æœ€ç»ˆ data çš„ä½ 10 ä½å³ä¸ºæ ¡éªŒç 
 	 */
 	static uint16_t bchEncode(uint16_t data)
 	{
-		// Îª BCH Ğ£ÑéÎ»ÌÚ³ö 10 Î»¿Õ¼ä
+		// ä¸º BCH æ ¡éªŒä½è…¾å‡º 10 ä½ç©ºé—´
 		data <<= 10;
 
-		// ´Ó bit14 µ½ bit10 Ö´ĞĞ¶àÏîÊ½³ı·¨
+		// ä» bit14 åˆ° bit10 æ‰§è¡Œå¤šé¡¹å¼é™¤æ³•
 		for (int i = 14; i >= 10; --i) {
-			// Èç¹ûµ±Ç°Î»Îª 1£¬ËµÃ÷ĞèÒª¡°Ïûµô¡±ÕâÒ»Ïî
+			// å¦‚æœå½“å‰ä½ä¸º 1ï¼Œè¯´æ˜éœ€è¦â€œæ¶ˆæ‰â€è¿™ä¸€é¡¹
 			if (data & (1 << i)) {
-				// ¶àÏîÊ½×óÒÆµ½¶ÔÓ¦Î»ºó×ö XOR£¨Ä£ 2 ¼õ·¨£©
+				// å¤šé¡¹å¼å·¦ç§»åˆ°å¯¹åº”ä½ååš XORï¼ˆæ¨¡ 2 å‡æ³•ï¼‰
 				data ^= FORMAT_POLY << (i - 10);
 			}
 		}
 
-		// ·µ»ØÖµÖĞ£¬µÍ 10 Î»ÊÇ BCH Ğ£Ñé½á¹û
+		// è¿”å›å€¼ä¸­ï¼Œä½ 10 ä½æ˜¯ BCH æ ¡éªŒç»“æœ
 		return data;
 	}
 
@@ -71,16 +84,16 @@ namespace qr {
 	// ------------------------------------------------------------------
 
 	/**
-	 * @brief Éú³ÉÍêÕûµÄ 15 Î» Format Information
+	 * @brief ç”Ÿæˆå®Œæ•´çš„ 15 ä½ Format Information
 	 *
-	 * ¸ñÊ½£º
+	 * æ ¼å¼ï¼š
 	 *   [ ECLevel(2) | MaskId(3) | BCH(10) ] ^ FORMAT_MASK
 	 */
 	uint16_t FormatInfo::encode(ECLevel ec, int maskId)
 	{
 		uint16_t ecBits = 0;
 
-		// ECLevel Ó³Éä£¨×¢Òâ£ºË³ĞòÓë enum ÎŞ¹Ø£¬±ØĞëÑÏ¸ñ°´±ê×¼£©
+		// ECLevel æ˜ å°„ï¼ˆæ³¨æ„ï¼šé¡ºåºä¸ enum æ— å…³ï¼Œå¿…é¡»ä¸¥æ ¼æŒ‰æ ‡å‡†ï¼‰
 		switch (ec) {
 		case ECLevel::L: ecBits = 0b01; break;
 		case ECLevel::M: ecBits = 0b00; break;
@@ -88,16 +101,16 @@ namespace qr {
 		case ECLevel::H: ecBits = 0b10; break;
 		}
 
-		// Æ´³ö 5 Î»Ô­Ê¼Êı¾İ£ºEC(2) + Mask(3)
+		// æ‹¼å‡º 5 ä½åŸå§‹æ•°æ®ï¼šEC(2) + Mask(3)
 		uint16_t data = (ecBits << 3) | (maskId & 0x07);
 
-		// ¼ÆËã BCH Ğ£ÑéÂë
+		// è®¡ç®— BCH æ ¡éªŒç 
 		uint16_t bch = bchEncode(data);
 
-		// Æ´³É 15 Î» Format Info
+		// æ‹¼æˆ 15 ä½ Format Info
 		uint16_t format = ((data << 10) | bch);
 
-		// Óë¹Ì¶¨ÑÚÂëÒì»ò£¨·ÀÖ¹È« 0 / È« 1£©
+		// ä¸å›ºå®šæ©ç å¼‚æˆ–ï¼ˆé˜²æ­¢å…¨ 0 / å…¨ 1ï¼‰
 		format ^= FORMAT_MASK;
 
 		return format;
@@ -108,24 +121,24 @@ namespace qr {
 	// ------------------------------------------------------------------
 
 	/**
-	 * @brief Ô¤Áô Format Info ËùÕ¼ÓÃµÄÄ£¿éÎ»ÖÃ
+	 * @brief é¢„ç•™ Format Info æ‰€å ç”¨çš„æ¨¡å—ä½ç½®
 	 *
-	 * ×÷ÓÃ£º
-	 *  - ±ê¼ÇÎª Function Ä£¿é
-	 *  - ·ÀÖ¹ Data / Mask / Penalty Âß¼­Îó²Ù×÷
+	 * ä½œç”¨ï¼š
+	 *  - æ ‡è®°ä¸º Function æ¨¡å—
+	 *  - é˜²æ­¢ Data / Mask / Penalty é€»è¾‘è¯¯æ“ä½œ
 	 *
-	 * ×¢Òâ£º
-	 *  - ´Ë½×¶Î²»Ğ´ bit Öµ
-	 *  - Ö»×ö role ±ê×¢
+	 * æ³¨æ„ï¼š
+	 *  - æ­¤é˜¶æ®µä¸å†™ bit å€¼
+	 *  - åªåš role æ ‡æ³¨
 	 */
 	void FormatInfo::reserve(QRMatrix& m)
 	{
 		const int n = m.size();
 
 		/**
-		 * ×óÉÏ Finder ¸½½üµÄ 15 ¸ö Format Info Ä£¿é
+		 * å·¦ä¸Š Finder é™„è¿‘çš„ 15 ä¸ª Format Info æ¨¡å—
 		 *
-		 * Ë³Ğò¼´ bit0 ~ bit14 µÄĞ´ÈëË³Ğò
+		 * é¡ºåºå³ bit0 ~ bit14 çš„å†™å…¥é¡ºåº
 		 */
 		static const int pos1[15][2] = {
 			{8,0},{8,1},{8,2},{8,3},{8,4},{8,5},
@@ -133,7 +146,7 @@ namespace qr {
 		};
 
 		/**
-		 * ÓÒÉÏ + ×óÏÂµÄ¾µÏñÎ»ÖÃ
+		 * å³ä¸Š + å·¦ä¸‹çš„é•œåƒä½ç½®
 		 */
 		static const int pos2[15][2] = {
 			{n - 1,8},{n - 2,8},{n - 3,8},{n - 4,8},{n - 5,8},{n - 6,8},{n - 7,8},
@@ -151,11 +164,11 @@ namespace qr {
 	// ------------------------------------------------------------------
 
 	/**
-	 * @brief ½« 15 Î» Format Info Êµ¼ÊĞ´Èë¾ØÕó
+	 * @brief å°† 15 ä½ Format Info å®é™…å†™å…¥çŸ©é˜µ
 	 *
-	 * ×¢Òâ£º
-	 *  - bit Ë³Ğò£ºµÍÎ»ÏÈĞ´£¨bit0 ¡ú pos[0]£©
-	 *  - Ğ´ÈëºóÔÙ´Î±ê¼ÇÎª Function£¨Ë«±£ÏÕ£©
+	 * æ³¨æ„ï¼š
+	 *  - bit é¡ºåºï¼šä½ä½å…ˆå†™ï¼ˆbit0 â†’ pos[0]ï¼‰
+	 *  - å†™å…¥åå†æ¬¡æ ‡è®°ä¸º Functionï¼ˆåŒä¿é™©ï¼‰
 	 */
 	void FormatInfo::write(QRMatrix& m, uint16_t format)
 	{
@@ -172,17 +185,18 @@ namespace qr {
 		};
 
 		for (int i = 0; i < 15; ++i) {
-			// ÌáÈ¡µÚ i Î»£¨0 / 1£©
+			// æå–ç¬¬ i ä½ï¼ˆ0 / 1ï¼‰
 			uint8_t bit = (format >> i) & 1;
 
-			// ×óÉÏÇøÓò
+			// å·¦ä¸ŠåŒºåŸŸ
 			m.set(pos1[i][0], pos1[i][1], bit);
 			m.setRole(pos1[i][0], pos1[i][1], ModuleRole::Function);
 
-			// ¾µÏñÇøÓò
+			// é•œåƒåŒºåŸŸ
 			m.set(pos2[i][0], pos2[i][1], bit);
 			m.setRole(pos2[i][0], pos2[i][1], ModuleRole::Function);
 		}
 	}
 
 } // namespace qr
+

@@ -1,4 +1,17 @@
-﻿#pragma once
+﻿/**
+ * @file QRBitBuffer.h
+ * @author kelo
+ * @date 2026-03-28
+ * @brief Legacy source kept for historical reference and comparison.
+ *
+ * 中文说明:
+ * - 该文件属于 legacy 教学链路，仅用于历史追踪与实现对照。
+ *
+ * English:
+ * - This file belongs to the legacy learning path and is kept only for
+ *   historical tracking and implementation comparison.
+ */
+#pragma once
 #include <vector>
 #include <cstdint>
 
@@ -105,7 +118,7 @@ namespace qr {
 		 * @param idx bit 下标
 		 * @return    0 或 1
 		 */
-		uint8_t operator[](size_t idx) const noexcept { return m_data[idx]; }
+		uint8_t operator[](size_t idx) const noexcept { return data_[idx]; }
 
 	private:
 		/**
@@ -119,7 +132,9 @@ namespace qr {
 		 *   - 便于调试与验证
 		 *   - 逻辑清晰，不与字节对齐规则耦合
 		 */
-		std::vector<uint8_t> m_data;
+		std::vector<uint8_t> data_; ///< 中文: 位序列存储。 English: Bit-sequence storage.
 	};
 
 } // namespace qr
+
+

@@ -1,9 +1,22 @@
-﻿#pragma once
+﻿/**
+ * @file QRVersion.h
+ * @author kelo
+ * @date 2026-03-28
+ * @brief Legacy source kept for historical reference and comparison.
+ *
+ * 中文说明:
+ * - 该文件属于 legacy 教学链路，仅用于历史追踪与实现对照。
+ *
+ * English:
+ * - This file belongs to the legacy learning path and is kept only for
+ *   historical tracking and implementation comparison.
+ */
+#pragma once
 
 #include <vector>
 #include <cstdint>
 #include "../core/QRMatrix.h"
-#include "../core/FormatInfo.h"
+#include "../core/ECLevel.h"
 
 namespace qr {
 
@@ -46,7 +59,7 @@ namespace qr {
 		/**
 		 * @brief 获取版本号
 		 */
-		int version() const noexcept { return m_version; }
+		int version() const noexcept { return version_; }
 
 		/**
 		 * @brief 获取该版本二维码的矩阵尺寸
@@ -72,7 +85,7 @@ namespace qr {
 		 *   - 需要避开 Finder Pattern 所在的三个角
 		 */
 		const std::vector<int>& alignmentCenters() const noexcept {
-			return m_alignmentCenters;
+			return alignmentCenters_;
 		}
 
 		/**
@@ -86,7 +99,7 @@ namespace qr {
 		 *   - 右上角
 		 */
 		bool hasVersionInfo() const noexcept {
-			return m_version >= 7;
+			return version_ >= 7;
 		}
 
 		// ================= 数据容量相关 =================
@@ -127,7 +140,7 @@ namespace qr {
 		int numBlocks(ECLevel level) const noexcept;
 
 	private:
-		int m_version; ///< QR 版本号（1 ~ 40）
+		int version_; ///< 中文: QR 版本号（1 ~ 40）。 English: QR version number (1 to 40).
 
 		/**
 		 * @brief Alignment Pattern 中心坐标表
@@ -139,7 +152,7 @@ namespace qr {
 		 *   - 对 centers 做两层循环
 		 *   - 排除与 Finder 重叠的三处
 		 */
-		std::vector<int> m_alignmentCenters;
+		std::vector<int> alignmentCenters_; ///< 中文: 对齐图形中心坐标表。 English: Alignment pattern center coordinates.
 
 		/**
 		 * @brief 单版本单纠错等级的容量信息
@@ -170,3 +183,5 @@ namespace qr {
 	};
 
 } // namespace qr
+
+

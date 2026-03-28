@@ -1,4 +1,17 @@
-﻿#include "../core/QRFunctionPatterns.h"
+﻿/**
+ * @file QRFunctionPatterns.cpp
+ * @author kelo
+ * @date 2026-03-28
+ * @brief Legacy source kept for historical reference and comparison.
+ *
+ * 中文说明:
+ * - 该文件属于 legacy 教学链路，仅用于历史追踪与实现对照。
+ *
+ * English:
+ * - This file belongs to the legacy learning path and is kept only for
+ *   historical tracking and implementation comparison.
+ */
+#include "../core/QRFunctionPatterns.h"
 
 namespace qr {
 
@@ -48,19 +61,8 @@ namespace qr {
 			matrix.setRole(8, darkY, ModuleRole::Function);
 		}
 
-		// 5) 版本 2 中，在左侧 finder 下方有一块固定为“非数据”的空白区域，
-		//    规格上这些模块从不承载数据，比特填充时会跳过。
-		//    根据前面的调试，坐标为 (x=0..1, y=13..16) 共 8 个模块。
-		//    这里只在 version == 2 时将其标记为 Function，避免被 data path 使用。
-		if (version.version() == 2) {
-			for (int y = 13; y <= 16; ++y) {
-				for (int x = 0; x <= 1; ++x) {
-					matrix.set(x, y, 0);
-					matrix.setRole(x, y, ModuleRole::Function);
-				}
-			}
-		}
 	}
 
 }
+
 

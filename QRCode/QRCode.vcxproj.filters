@@ -9,102 +9,62 @@
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
     </Filter>
-    <Filter Include="头文件\core">
-      <UniqueIdentifier>{9f880ac5-18d7-45ec-98c9-164d45aed262}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="头文件\ec">
-      <UniqueIdentifier>{5702e28f-49cb-475e-9578-3b3bef81f581}</UniqueIdentifier>
+    <Filter Include="源文件\core">
+      <UniqueIdentifier>{3b32eb12-b339-4d7b-a8c1-dc52c25a5adc}</UniqueIdentifier>
     </Filter>
     <Filter Include="源文件\example">
       <UniqueIdentifier>{eeccc124-8aa6-44a3-bade-b78ed454a37b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="头文件\mask">
-      <UniqueIdentifier>{2f32f087-8bb0-4afb-909d-40792328fc6c}</UniqueIdentifier>
+    <Filter Include="源文件\render">
+      <UniqueIdentifier>{8ab13c2a-545e-4738-ae04-855d2fcc206e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\api">
+      <UniqueIdentifier>{88f8d915-f0de-45f6-94d3-2966f398803e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\core">
+      <UniqueIdentifier>{9f880ac5-18d7-45ec-98c9-164d45aed262}</UniqueIdentifier>
     </Filter>
     <Filter Include="头文件\render">
       <UniqueIdentifier>{3b8358e4-adb8-492d-8541-23c580c125eb}</UniqueIdentifier>
     </Filter>
-    <Filter Include="源文件\core">
-      <UniqueIdentifier>{3b32eb12-b339-4d7b-a8c1-dc52c25a5adc}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="源文件\ec">
-      <UniqueIdentifier>{5ca7d881-2474-4f61-a1b7-9ee0a709f3d6}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="源文件\render">
-      <UniqueIdentifier>{8ab13c2a-545e-4738-ae04-855d2fcc206e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="源文件\mask">
-      <UniqueIdentifier>{1dc3ef36-7d26-4930-87cb-8cc1ac79df93}</UniqueIdentifier>
+    <Filter Include="头文件\api">
+      <UniqueIdentifier>{3b0f54c9-f2e3-4af2-a558-ec316dbaf840}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
+
   <ItemGroup>
-    <ClCompile Include="examples\main.cpp">
-      <Filter>源文件\example</Filter>
+    <ClCompile Include="api\QRCodeDllApi.cpp">
+      <Filter>源文件\api</Filter>
     </ClCompile>
-    <ClCompile Include="core\QRVersion.cpp">
-      <Filter>源文件\core</Filter>
-    </ClCompile>
-    <ClCompile Include="core\QRBitBuffer.cpp">
-      <Filter>源文件\core</Filter>
-    </ClCompile>
-    <ClCompile Include="core\QRDataPath.cpp">
+    <ClCompile Include="core\QREncoder.cpp">
       <Filter>源文件\core</Filter>
     </ClCompile>
     <ClCompile Include="core\QRMatrix.cpp">
       <Filter>源文件\core</Filter>
     </ClCompile>
-    <ClCompile Include="ec\ReedSolomon.cpp">
-      <Filter>源文件\ec</Filter>
+    <ClCompile Include="examples\main.cpp">
+      <Filter>源文件\example</Filter>
     </ClCompile>
     <ClCompile Include="render\OpenCVRenderer.cpp">
       <Filter>源文件\render</Filter>
     </ClCompile>
-    <ClCompile Include="mask\Penalty.cpp">
-      <Filter>源文件\mask</Filter>
-    </ClCompile>
-    <ClCompile Include="mask\MaskSet.cpp">
-      <Filter>源文件\mask</Filter>
-    </ClCompile>
-    <ClCompile Include="core\FormatInfo.cpp">
-      <Filter>源文件\core</Filter>
-    </ClCompile>
-    <ClCompile Include="core\QRFunctionPatterns.cpp">
-      <Filter>源文件\core</Filter>
-    </ClCompile>
-    <ClCompile Include="core\QREncoder.cpp">
-      <Filter>源文件\core</Filter>
+    <ClCompile Include="render\PortableRenderer.cpp">
+      <Filter>源文件\render</Filter>
     </ClCompile>
   </ItemGroup>
+
   <ItemGroup>
-    <ClInclude Include="core\QRVersion.h">
-      <Filter>头文件\core</Filter>
+    <ClInclude Include="api\QRCodeDllApi.h">
+      <Filter>头文件\api</Filter>
     </ClInclude>
-    <ClInclude Include="core\QRMatrix.h">
+    <ClInclude Include="core\ECLevel.h">
       <Filter>头文件\core</Filter>
     </ClInclude>
     <ClInclude Include="core\QREncoder.h">
       <Filter>头文件\core</Filter>
     </ClInclude>
-    <ClInclude Include="core\QRDataPath.h">
+    <ClInclude Include="core\QRMatrix.h">
       <Filter>头文件\core</Filter>
-    </ClInclude>
-    <ClInclude Include="core\QRBitBuffer.h">
-      <Filter>头文件\core</Filter>
-    </ClInclude>
-    <ClInclude Include="ec\IErrorCorrection.h">
-      <Filter>头文件\ec</Filter>
-    </ClInclude>
-    <ClInclude Include="ec\ReedSolomon.h">
-      <Filter>头文件\ec</Filter>
-    </ClInclude>
-    <ClInclude Include="mask\IMask.h">
-      <Filter>头文件\mask</Filter>
-    </ClInclude>
-    <ClInclude Include="mask\MaskSet.h">
-      <Filter>头文件\mask</Filter>
-    </ClInclude>
-    <ClInclude Include="mask\Penalty.h">
-      <Filter>头文件\mask</Filter>
     </ClInclude>
     <ClInclude Include="render\IRenderer.h">
       <Filter>头文件\render</Filter>
@@ -112,11 +72,8 @@
     <ClInclude Include="render\OpenCVRenderer.h">
       <Filter>头文件\render</Filter>
     </ClInclude>
-    <ClInclude Include="core\FormatInfo.h">
-      <Filter>头文件\core</Filter>
-    </ClInclude>
-    <ClInclude Include="core\QRFunctionPatterns.h">
-      <Filter>头文件\core</Filter>
+    <ClInclude Include="render\PortableRenderer.h">
+      <Filter>头文件\render</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

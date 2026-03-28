@@ -1,20 +1,18 @@
+/**
+ * @file OpenCVRenderer.cpp
+ * @author kelo
+ * @date 2026-03-28
+ * @brief OpenCV-based QR renderer implementation.
+ *
+ * - å®ç°åŸºäº OpenCV çš„äºŒç»´ç ä½å›¾æ¸²æŸ“ã€‚
+ *
+ * - Implements QR bitmap rendering with OpenCV.
+ */
+
 #include "OpenCVRenderer.h"
 
 namespace qr {
 
-	/*
-	 * Ê¹ÓÃ OpenCV ½« QRMatrix äÖÈ¾ÎªÍ¼Æ¬ÎÄ¼ş
-	 *
-	 * ²ÎÊıËµÃ÷£º
-	 * - matrix            : ÒÑÍê³É±àÂë¡¢ÑÚÂë¡¢¸ñÊ½ĞÅÏ¢Ğ´ÈëµÄ¶şÎ¬Âë¾ØÕó
-	 * - filename          : Êä³öÍ¼Æ¬Â·¾¶£¨ÓÉ cv::imwrite ´¦Àí£©
-	 * - moduleSize        : µ¥¸öÄ£¿é£¨¶şÎ¬Âë×îĞ¡·½¿é£©µÄÏñËØ³ß´ç
-	 * - quietZoneModules  : ¾²Çø¿í¶È£¨µ¥Î»£ºÄ£¿éÊı£¬±ê×¼ÍÆ¼ö >= 4£©
-	 *
-	 * ·µ»ØÖµ£º
-	 * - true  : äÖÈ¾²¢³É¹¦Ğ´ÈëÎÄ¼ş
-	 * - false : ²ÎÊı·Ç·¨»òĞ´ÎÄ¼şÊ§°Ü
-	 */
 	cv::Mat OpenCVRenderer::render(
 		const QRMatrix& matrix,
 		const std::string& filename,
@@ -22,77 +20,34 @@ namespace qr {
 		int quietZoneModules
 	)
 	{
-		// ¶şÎ¬Âë¾ØÕó±ß³¤£¨Ä£¿éÊı£©
-		const int n = matrix.size();
-
-		// ¾²Çø£¨Quiet Zone£©¿í¶È£¬µ¥Î»ÎªÄ£¿é
+		const int matrixSize = matrix.size();
 		const int border = quietZoneModules;
+		const int totalModules = matrixSize + border * 2;
+		const int imageSize = totalModules * moduleSize;
 
-		// ×ÜÄ£¿éÊı = ¶şÎ¬Âë±¾Ìå + ×óÓÒ/ÉÏÏÂ¾²Çø
-		const int totalModules = n + border * 2;
+		cv::Mat image(imageSize, imageSize, CV_8UC3, cv::Scalar(255, 255, 255));
 
-		// ×îÖÕÍ¼Ïñ³ß´ç£¨ÏñËØ£©
-		const int imgSize = totalModules * moduleSize;
-		/*
-		 * ´´½¨°×É«±³¾°Í¼Ïñ
-		 *
-		 * - CV_8UC3 : 8-bit unsigned, 3 channels (BGR)
-		 * - (255,255,255) ±íÊ¾°×É«±³¾°
-		 *
-		 * ËµÃ÷£º
-		 * - Ê¹ÓÃÈıÍ¨µÀÊÇÎªÁË·½±ãºóĞøÀ©Õ¹£¨²ÊÉ« / Logo / µş¼Óµ÷ÊÔ£©
-		 * - »Ò¶ÈÍ¼£¨CV_8UC1£©Í¬Ñù¿ÉĞĞ£¬µ«ÕâÀïÓÅÏÈÍ¨ÓÃĞÔ
-		 */
-		cv::Mat image(
-			imgSize,
-			imgSize,
-			CV_8UC3,
-			cv::Scalar(255, 255, 255)
-		);
-
-		/*
-		 * »æÖÆ¶şÎ¬ÂëÄ£¿é
-		 *
-		 * - ½öµ± matrix.get(x, y) == 1 Ê±»æÖÆºÚ¿é
-		 * - ×ø±ê´Ó×óÉÏ½Ç¿ªÊ¼
-		 * - Êµ¼ÊÏñËØÎ»ÖÃĞè¿¼ÂÇ¾²ÇøÆ«ÒÆ
-		 */
-		for (int y = 0; y < n; ++y) {
-			for (int x = 0; x < n; ++x) {
-				// ºÚÉ«Ä£¿é
-				if (matrix.get(x, y)) {
-
-					// ½«Ä£¿é×ø±ê×ª»»ÎªÏñËØ×ø±ê
-					const int px = (x + border) * moduleSize;
-					const int py = (y + border) * moduleSize;
-
-					/*
-					 * »æÖÆÌî³ä¾ØĞÎ
-					 *
-					 * - Rect(px, py, w, h) : ×óÉÏ½Ç + ³ß´ç
-					 * - Scalar(0,0,0)      : ºÚÉ«
-					 * - FILLED             : ÊµĞÄÌî³ä
-					 */
-					cv::rectangle(
-						image,
-						cv::Rect(px, py, moduleSize, moduleSize),
-						cv::Scalar(0, 0, 0),
-						cv::FILLED
-					);
+		for (int y = 0; y < matrixSize; ++y) {
+			for (int x = 0; x < matrixSize; ++x) {
+				if (matrix.get(x, y) == 0) {
+					continue;
 				}
+
+				const int px = (x + border) * moduleSize;
+				const int py = (y + border) * moduleSize;
+				cv::rectangle(
+					image,
+					cv::Rect(px, py, moduleSize, moduleSize),
+					cv::Scalar(0, 0, 0),
+					cv::FILLED
+				);
 			}
 		}
 
-		/*
-		 * Ğ´ÈëÍ¼ÏñÎÄ¼ş
-		 *
-		 * - ÎÄ¼ş¸ñÊ½ÓÉ filename ºó×º¾ö¶¨£¨png / jpg / bmp µÈ£©
-		 * - ·µ»ØÖµ±íÊ¾ÊÇ·ñĞ´Èë³É¹¦
-		 */
 		if (!filename.empty()) {
 			cv::imwrite(filename, image);
 		}
 		return image;
 	}
 
-}
+} // namespace qr

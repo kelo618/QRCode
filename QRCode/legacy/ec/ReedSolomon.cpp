@@ -1,4 +1,17 @@
-﻿#include "../ec/ReedSolomon.h"
+﻿/**
+ * @file ReedSolomon.cpp
+ * @author kelo
+ * @date 2026-03-28
+ * @brief Legacy source kept for historical reference and comparison.
+ *
+ * 中文说明:
+ * - 该文件属于 legacy 教学链路，仅用于历史追踪与实现对照。
+ *
+ * English:
+ * - This file belongs to the legacy learning path and is kept only for
+ *   historical tracking and implementation comparison.
+ */
+#include "../ec/ReedSolomon.h"
 
 namespace qr {
 
@@ -21,11 +34,11 @@ namespace qr {
 		static bool initialized = false;
 
 		if (!initialized) {
-			uint8_t x = 1;
+			int x = 1;
 
 			// 构造 α^0 ~ α^254
 			for (int i = 0; i < 255; i++) {
-				table[i] = x;
+				table[i] = static_cast<uint8_t>(x);
 
 				// x *= 2 （GF 左移）
 				x <<= 1;
@@ -195,3 +208,4 @@ namespace qr {
 	}
 
 }
+

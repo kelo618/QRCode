@@ -1,17 +1,30 @@
+ï»¿/**
+ * @file Penalty.cpp
+ * @author kelo
+ * @date 2026-03-28
+ * @brief Legacy source kept for historical reference and comparison.
+ *
+ * ä¸­æ–‡è¯´æ˜:
+ * - è¯¥æ–‡ä»¶å±äº legacy æ•™å­¦é“¾è·¯ï¼Œä»…ç”¨äºå†å²è¿½è¸ªä¸å®ç°å¯¹ç…§ã€‚
+ *
+ * English:
+ * - This file belongs to the legacy learning path and is kept only for
+ *   historical tracking and implementation comparison.
+ */
 #include "Penalty.h"
 #include <cstdlib>
 
 namespace qr {
 
 	// ------------------------------------------------------------
-	// N1: ĞĞ / ÁĞÖĞÁ¬ĞøÍ¬É«Ä£¿é£¨>=5£©
+	// N1: è¡Œ / åˆ—ä¸­è¿ç»­åŒè‰²æ¨¡å—ï¼ˆ>=5ï¼‰
 	// ------------------------------------------------------------
 	int Penalty::ruleN1(const QRMatrix& matrix)
 	{
 		const int size = matrix.size();
 		int penalty = 0;
 
-		// ĞĞ·½Ïò
+		// è¡Œæ–¹å‘
 		for (int r = 0; r < size; ++r) {
 			int runLen = 1;
 			bool prev = matrix.get(0, r);
@@ -31,7 +44,7 @@ namespace qr {
 				penalty += 3 + (runLen - 5);
 		}
 
-		// ÁĞ·½Ïò
+		// åˆ—æ–¹å‘
 		for (int c = 0; c < size; ++c) {
 			int runLen = 1;
 			bool prev = matrix.get(c, 0);
@@ -55,7 +68,7 @@ namespace qr {
 	}
 
 	// ------------------------------------------------------------
-	// N2: 2x2 Í¬É«¿é
+	// N2: 2x2 åŒè‰²å—
 	// ------------------------------------------------------------
 	int Penalty::ruleN2(const QRMatrix& matrix)
 	{
@@ -77,17 +90,17 @@ namespace qr {
 	}
 
 	// ------------------------------------------------------------
-	// N3: Àà Finder Pattern µÄ 1:1:3:1:1 Ä£Ê½
-	// ÒªÇó£º
-	//   - ÖĞ¼äÄ£Ê½£º1011101
-	//   - Ç°»òºóÖÁÉÙ 4 ¸ö°×Ä£¿é
+	// N3: ç±» Finder Pattern çš„ 1:1:3:1:1 æ¨¡å¼
+	// è¦æ±‚ï¼š
+	//   - ä¸­é—´æ¨¡å¼ï¼š1011101
+	//   - å‰æˆ–åè‡³å°‘ 4 ä¸ªç™½æ¨¡å—
 	// ------------------------------------------------------------
 	int Penalty::ruleN3(const QRMatrix& matrix)
 	{
 		const int size = matrix.size();
 		int penalty = 0;
 
-		// ĞĞ·½Ïò
+		// è¡Œæ–¹å‘
 		for (int r = 0; r < size; ++r) {
 			for (int c = 0; c + 6 < size; ++c) {
 
@@ -124,7 +137,7 @@ namespace qr {
 			}
 		}
 
-		// ÁĞ·½Ïò
+		// åˆ—æ–¹å‘
 		for (int c = 0; c < size; ++c) {
 			for (int r = 0; r + 6 < size; ++r) {
 
@@ -164,7 +177,7 @@ namespace qr {
 	}
 
 	// ------------------------------------------------------------
-	// N4: ºÚÄ£¿é±ÈÀı³Í·£
+	// N4: é»‘æ¨¡å—æ¯”ä¾‹æƒ©ç½š
 	// ------------------------------------------------------------
 	int Penalty::ruleN4(const QRMatrix& matrix)
 	{
@@ -195,3 +208,4 @@ namespace qr {
 	}
 
 }
+
