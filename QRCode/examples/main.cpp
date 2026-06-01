@@ -23,31 +23,11 @@
 
 using namespace qr;
 
-namespace {
-
-	std::string joinTextArgs(int argc, char* argv[])
-	{
-		if (argc <= 1) {
-			return "hello";
-		}
-
-		std::string text;
-		for (int i = 1; i < argc; ++i) {
-			if (!text.empty()) {
-				text.push_back(' ');
-			}
-			text.append(argv[i]);
-		}
-		return text;
-	}
-
-} // namespace
-
-int main(int argc, char* argv[])
+int main()
 {
 	cv::utils::logging::setLogLevel(cv::utils::logging::LOG_LEVEL_SILENT);
 
-	const std::string text = joinTextArgs(argc, argv);
+	const std::string text = "你好";
 
 	QREncoder encoder;
 	const auto result = encoder.encodeTextUtf8Simple(text);
