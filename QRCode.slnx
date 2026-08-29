@@ -1,7 +1,7 @@
 <Solution>
   <Configurations>
+    <BuildType Name="Release" />
     <Platform Name="x64" />
-    <Platform Name="x86" />
   </Configurations>
   <Project Path="QRCode/QRCode.vcxproj" Id="3cc59e22-c2ef-4cba-83f9-5f2b15ef95ec" />
 </Solution>

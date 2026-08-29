@@ -1,65 +1,31 @@
-/**
- * @file main.cpp
- * @author kelo
- * @date 2026-03-28
- * @brief Minimal executable demo for generating a QR code from input text.
- *
- * - 展示“只传文本内容”的最简调用路径。
- * - 示例同时输出 OpenCV 图片、PNG 与 SVG。
- *
- * - Demonstrates the minimal call path that only requires a text payload.
- * - The demo outputs an OpenCV image, PNG, and SVG.
- */
+/************************************************************
+ * File: main.cpp
+ * Author: kelo
+ * Created: 2026-03-28
+ * Description:
+ *   展示二维码库最小调用方式，仅包含 QREncoder.h 并使用全部默认参数生成一个普通文字二维码。
+ *   生成成功后通过 Windows Shell 启动系统默认图片查看器，使 Visual Studio 运行示例时直接显示结果。
+ ************************************************************/
 
-#include "../core/QREncoder.h"
-#include "../render/OpenCVRenderer.h"
-#include "../render/PortableRenderer.h"
-
-#include <opencv2/core/utils/logger.hpp>
-#include <opencv2/highgui.hpp>
+#include "QREncoder.h"
 
 #include <iostream>
-#include <string>
 
-using namespace qr;
-
+ /**
+  * @brief 使用默认参数生成 qrcode.png，并交给 Windows 默认图片查看器显示。
+  * @return 二维码生成、保存和查看器启动均成功时返回 0，否则输出诊断并返回 1。
+  */
 int main()
 {
-	cv::utils::logging::setLogLevel(cv::utils::logging::LOG_LEVEL_SILENT);
-
-	const std::string text = "你好";
-
-	QREncoder encoder;
-	const auto result = encoder.encodeTextUtf8Simple(text);
-	if (!result.ok()) {
-		std::cerr << "Encode failed: " << result.message << std::endl;
+	// 唯一示例只传入内容，其余纠错、尺寸、版本、边距和保存行为全部采用公开接口默认值。
+	const qr::QRGenerateResult result = qr::QREncoder::generate("phonecall number: 18851727920");
+	if (!result.isSuccess) {
+		// 公开结果已经收敛底层失败原因，入口直接报告而不重复处理内部异常。
+		std::cerr << "Generation failed: " << result.message << '\n';
 		return 1;
 	}
-
-	PortableRenderOptions portableOptions;
-	portableOptions.moduleSize = 16;
-	portableOptions.quietZoneModules = 4;
-	PortableRenderer::writePng(*result.matrix, "qrcode.png", portableOptions);
-	PortableRenderer::writeSvg(*result.matrix, "qrcode.svg", portableOptions);
-
-	const std::string windowName = "Generated QR Code";
-	OpenCVRenderer renderer;
-	auto image = renderer.render(*result.matrix, "qrcode_opencv.png", 16, 4);
-	if (image.empty()) {
-		std::cerr << "Render failed." << std::endl;
-		return 1;
-	}
-
-	cv::imshow(windowName, image);
-	cv::waitKey(0);
-
-	try {
-		if (cv::getWindowProperty(windowName, cv::WND_PROP_VISIBLE) >= 0.0) {
-			cv::destroyWindow(windowName);
-		}
-	}
-	catch (const cv::Exception&) {
-	}
-
+	// 成功路径显示实际保存位置，便于直接从 VS 控制台定位生成文件。
+	std::cout << "Generated: " << result.savedPath.string() << '\n';
+	// 图片查看器已经接收文件路径，示例进程可以正常结束且不影响查看器继续显示。
 	return 0;
 }

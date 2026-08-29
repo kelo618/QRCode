@@ -1,79 +1,25 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="源文件">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
-    </Filter>
-    <Filter Include="头文件">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
-    </Filter>
-    <Filter Include="源文件\core">
+    <Filter Include="核心代码">
       <UniqueIdentifier>{3b32eb12-b339-4d7b-a8c1-dc52c25a5adc}</UniqueIdentifier>
     </Filter>
-    <Filter Include="源文件\example">
-      <UniqueIdentifier>{eeccc124-8aa6-44a3-bade-b78ed454a37b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="源文件\render">
+    <Filter Include="渲染代码">
       <UniqueIdentifier>{8ab13c2a-545e-4738-ae04-855d2fcc206e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="源文件\api">
-      <UniqueIdentifier>{88f8d915-f0de-45f6-94d3-2966f398803e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="头文件\core">
-      <UniqueIdentifier>{9f880ac5-18d7-45ec-98c9-164d45aed262}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="头文件\render">
-      <UniqueIdentifier>{3b8358e4-adb8-492d-8541-23c580c125eb}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="头文件\api">
-      <UniqueIdentifier>{3b0f54c9-f2e3-4af2-a558-ec316dbaf840}</UniqueIdentifier>
+    <Filter Include="示例入口">
+      <UniqueIdentifier>{eeccc124-8aa6-44a3-bade-b78ed454a37b}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
-
   <ItemGroup>
-    <ClCompile Include="api\QRCodeDllApi.cpp">
-      <Filter>源文件\api</Filter>
-    </ClCompile>
-    <ClCompile Include="core\QREncoder.cpp">
-      <Filter>源文件\core</Filter>
-    </ClCompile>
-    <ClCompile Include="core\QRMatrix.cpp">
-      <Filter>源文件\core</Filter>
-    </ClCompile>
-    <ClCompile Include="examples\main.cpp">
-      <Filter>源文件\example</Filter>
-    </ClCompile>
-    <ClCompile Include="render\OpenCVRenderer.cpp">
-      <Filter>源文件\render</Filter>
-    </ClCompile>
-    <ClCompile Include="render\PortableRenderer.cpp">
-      <Filter>源文件\render</Filter>
-    </ClCompile>
+    <ClCompile Include="core\QREncoder.cpp"><Filter>核心代码</Filter></ClCompile>
+    <ClCompile Include="core\QRMatrix.cpp"><Filter>核心代码</Filter></ClCompile>
+    <ClCompile Include="render\PortableRenderer.cpp"><Filter>渲染代码</Filter></ClCompile>
+    <ClCompile Include="examples\main.cpp"><Filter>示例入口</Filter></ClCompile>
   </ItemGroup>
-
   <ItemGroup>
-    <ClInclude Include="api\QRCodeDllApi.h">
-      <Filter>头文件\api</Filter>
-    </ClInclude>
-    <ClInclude Include="core\ECLevel.h">
-      <Filter>头文件\core</Filter>
-    </ClInclude>
-    <ClInclude Include="core\QREncoder.h">
-      <Filter>头文件\core</Filter>
-    </ClInclude>
-    <ClInclude Include="core\QRMatrix.h">
-      <Filter>头文件\core</Filter>
-    </ClInclude>
-    <ClInclude Include="render\IRenderer.h">
-      <Filter>头文件\render</Filter>
-    </ClInclude>
-    <ClInclude Include="render\OpenCVRenderer.h">
-      <Filter>头文件\render</Filter>
-    </ClInclude>
-    <ClInclude Include="render\PortableRenderer.h">
-      <Filter>头文件\render</Filter>
-    </ClInclude>
+    <ClInclude Include="core\QREncoder.h"><Filter>核心代码</Filter></ClInclude>
+    <ClInclude Include="core\QRMatrix.h"><Filter>核心代码</Filter></ClInclude>
+    <ClInclude Include="render\PortableRenderer.h"><Filter>渲染代码</Filter></ClInclude>
   </ItemGroup>
 </Project>

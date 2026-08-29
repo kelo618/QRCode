@@ -1,163 +1,79 @@
-/**
- * @file QRMatrix.h
- * @author kelo
- * @date 2026-03-28
- * @brief QR matrix storage and function-pattern drawing utilities.
- *
- * - 定义二维码矩阵的核心数据结构。
- * - 负责模块值、模块角色以及功能图形的基础绘制。
- *
- * - Defines the core QR matrix data structure.
- * - Handles module values, module roles, and basic drawing for function patterns.
- */
+﻿/************************************************************
+ * File: QRMatrix.h
+ * Author: kelo
+ * Created: 2026-03-28
+ * Description:
+ *   定义仅服务于 Model 2 QR 的方形矩阵，以单字节单元同时保存深浅值和功能模块标记。
+ *   编码器负责写入协议图形与数据，渲染器只读取最终颜色和功能属性，不暴露原始缓冲区。
+ ************************************************************/
 
 #pragma once
 
-#include <cassert>
+#include <cstddef>
 #include <cstdint>
 #include <vector>
 
 namespace qr {
 
-	/**
-	 * @brief 模块角色标记 / Module role marker.
-	 *
-	 * 中文:
-	 * - 用于区分数据模块与功能模块。
-	 * - 功能模块不参与数据填充和掩码翻转。
-	 *
-
-	 * - Distinguishes data modules from function modules.
-	 * - Function modules must not be overwritten by payload placement or masking.
-	 */
-	enum class ModuleRole : uint8_t {
-		Data = 0,     ///< 数据模块（含数据码与纠错码）。 Data module, including payload and ECC.
-		Function = 1  ///< 功能模块（定位、定时、格式等）。 Function module such as finder, timing, or format.
-	};
-
-	/**
-	 * @brief QR Code 模块矩阵 / Core QR module matrix.
-	 *
-	 * 中文:
-	 * - `QRMatrix` 表示一个 `size × size` 的二维码模块矩阵。
-	 * - 它存储模块颜色与角色信息，并提供功能图形绘制能力。
-	 *
-
-	 * - `QRMatrix` represents a `size × size` QR module matrix.
-	 * - It stores both module colors and role metadata, and provides drawing
-	 *   helpers for function patterns.
-	 */
+	/** @brief 保存 Model 2 QR 的模块值，并提供必要的功能图形绘制操作。 */
 	class QRMatrix {
 	public:
 		/**
-		 * @brief 构造指定尺寸的矩阵 / Construct a matrix with the given size.
-		 *
-		 * @param size 边长（例如 Version 2 为 25）。 Side length, for example 25 for version 2.
+		 * @brief 构造指定边长的空白方形矩阵。
+		 * @param size 模块边长，必须大于零。
 		 */
 		explicit QRMatrix(int size);
 
-		/**
-		 * @brief 返回矩阵尺寸 / Return the matrix side length.
-		 */
+		/** @brief 返回矩阵的模块边长。 */
 		[[nodiscard]] int size() const noexcept { return size_; }
 
-		// ================= 模块值访问 / Value access =================
-
 		/**
-		 * @brief 获取模块值 / Get the module value.
-		 *
-		 * @param x 列坐标。 Zero-based column index.
-		 * @param y 行坐标。 Zero-based row index.
-		 * @return `0` 为白色，`1` 为黑色。 `0` for white, `1` for black.
+		 * @brief 读取指定模块的深浅值。
+		 * @param x 从零开始的列坐标。
+		 * @param y 从零开始的行坐标。
+		 * @return 深色模块返回 1，浅色模块返回 0。
 		 */
-		uint8_t get(int x, int y) const noexcept;
+		[[nodiscard]] uint8_t get(int x, int y) const noexcept;
 
 		/**
-		 * @brief 设置模块值 / Set the module value.
-		 *
-		 * @param x 列坐标。 Zero-based column index.
-		 * @param y 行坐标。 Zero-based row index.
-		 * @param value `0` 为白色，`1` 为黑色。 `0` for white, `1` for black.
+		 * @brief 写入数据模块的深浅值，同时保留原有功能标记。
+		 * @param x 从零开始的列坐标。
+		 * @param y 从零开始的行坐标。
+		 * @param value 非零值表示深色模块。
 		 */
 		void set(int x, int y, uint8_t value) noexcept;
 
-		// ================= 角色访问 / Role access =================
-
 		/**
-		 * @brief 获取模块角色 / Get the module role.
+		 * @brief 写入功能模块并设置不可参与数据填充和掩码的标记。
+		 * @param x 从零开始的列坐标。
+		 * @param y 从零开始的行坐标。
+		 * @param value 非零值表示深色模块。
 		 */
-		ModuleRole role(int x, int y) const noexcept;
+		void setFunction(int x, int y, uint8_t value) noexcept;
 
-		/**
-		 * @brief 设置模块角色 / Set the module role.
-		 */
-		void setRole(int x, int y, ModuleRole role) noexcept;
+		/** @brief 判断指定位置是否属于定位、定时、格式等功能模块。 */
+		[[nodiscard]] bool isFunction(int x, int y) const noexcept;
 
-		// ================= 组合判断 / Combined checks =================
+		/** @brief 在给定左上角绘制 7×7 定位图形。 */
+		void drawFinder(int originX, int originY) noexcept;
 
-		/**
-		 * @brief 判断是否为数据模块 / Check whether a module is data.
-		 */
-		bool isData(int x, int y) const noexcept;
+		/** @brief 在定位图形外沿绘制一模块宽的浅色分隔带。 */
+		void drawSeparator(int originX, int originY) noexcept;
 
-		/**
-		 * @brief 判断是否为功能模块 / Check whether a module is functional.
-		 */
-		bool isFunction(int x, int y) const noexcept;
+		/** @brief 绘制第六行和第六列的交替定时图形。 */
+		void drawTimingPatterns() noexcept;
 
-		// ================= 原始访问 / Raw storage access =================
-
-		/**
-		 * @brief 获取模块值数组 / Get the raw value buffer.
-		 */
-		const std::vector<uint8_t>& values() const noexcept { return values_; }
-
-		/**
-		 * @brief 获取模块角色数组 / Get the raw role buffer.
-		 */
-		const std::vector<uint8_t>& roles() const noexcept { return roles_; }
-
-		// ================= 初始化 / Initialization =================
-
-		/**
-		 * @brief 清空矩阵 / Reset the matrix to a known state.
-		 */
-		void clear(uint8_t value = 0) noexcept;
-
-		// ================= 功能图形绘制 / Function pattern drawing =================
-
-		/**
-		 * @brief 绘制定位图形 / Draw a 7x7 finder pattern.
-		 */
-		void drawFinder(int originX, int originY);
-
-		/**
-		 * @brief 绘制定位分隔带 / Draw the one-module finder separator.
-		 */
-		void drawSeparator(int originX, int originY);
-
-		/**
-		 * @brief 绘制定时线 / Draw timing patterns.
-		 */
-		void drawTimingPatterns();
-
-		/**
-		 * @brief 绘制对齐图形 / Draw a 5x5 alignment pattern.
-		 */
-		void drawAlignment(int centerX, int centerY);
+		/** @brief 以给定中心绘制 5×5 对齐图形，且不覆盖既有功能模块。 */
+		void drawAlignment(int centerX, int centerY) noexcept;
 
 	private:
-		/**
-		 * @brief 将二维坐标映射为线性索引 / Convert `(x, y)` to a row-major index.
-		 */
-		inline int index(int x, int y) const noexcept {
-			return y * size_ + x;
-		}
+		/** @brief 把二维模块坐标转换成行优先缓冲区索引。 */
+		[[nodiscard]] size_t index(int x, int y) const noexcept;
 
-	private:
-		int size_; ///< 矩阵边长。 Matrix side length.
-		std::vector<uint8_t> values_; ///< 模块颜色缓冲区。 Module color buffer in row-major order.
-		std::vector<uint8_t> roles_; ///< 模块角色缓冲区。 Module role buffer aligned with `values_`.
+		static constexpr uint8_t kDark = 0x01U; ///< 单元中的深色值位。
+		static constexpr uint8_t kFunction = 0x02U; ///< 单元中的功能模块标记位。
+		int size_; ///< Model 2 方形矩阵的模块边长。
+		std::vector<uint8_t> cells_; ///< 同时保存颜色与功能标记的行优先单元缓冲区。
 	};
 
 } // namespace qr
